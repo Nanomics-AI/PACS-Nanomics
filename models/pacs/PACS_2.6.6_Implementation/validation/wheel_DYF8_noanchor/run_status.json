@@ -1,0 +1,6 @@
+{
+  "status": "failed",
+  "requested_mode": "normalization-only",
+  "error": "Unsupported covariate-GMF settings: ['help_scale', 'help_spike_mode', 'unified_validation']",
+  "traceback": "Traceback (most recent call last):\n  File \"/mnt/data/pacs_impl_verify_venv/lib/python3.13/site-packages/pacs_app/run_pacs.py\", line 194, in main\n    run_noanchor(d,out,a.mode,a.self_test_fixture)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/data/pacs_impl_verify_venv/lib/python3.13/site-packages/pacs_app/core/covariate_gmf.py\", line 142, in run_noanchor\n    if set(c)-allowed:raise ValueError('Unsupported covariate-GMF settings: '+str(sorted(set(c)-allowed)))\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Unsupported covariate-GMF settings: ['help_scale', 'help_spike_mode', 'unified_validation']\n"
+}

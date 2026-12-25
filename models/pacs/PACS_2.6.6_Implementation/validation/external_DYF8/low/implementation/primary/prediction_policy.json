@@ -1,0 +1,46 @@
+{
+  "selected": "fixed_transport",
+  "inner_joint_to_fixed_ratio": {
+    "random": 1.0,
+    "low": 1.0,
+    "sample-block": 1.0
+  },
+  "reason": "Inner prediction evidence insufficient for joint refit; retain fixed raw predictor",
+  "threshold": 1.02,
+  "selection_scope": "Inner study holdouts only; not independent native missing truth",
+  "repeat_weight": 0.0,
+  "repeat_inner_ratios": {
+    "0.25": [
+      0.937605172222179,
+      0.9601301166341646,
+      1.0
+    ],
+    "0.5": [
+      0.9039244704175228,
+      0.9552045919511082,
+      1.0
+    ],
+    "0.75": [
+      0.9021795651229598,
+      0.985747388964153,
+      1.0
+    ],
+    "1.0": [
+      0.9325497399577904,
+      1.0486639823906525,
+      1.0
+    ]
+  },
+  "repeat_policy": "Same-material leave-target-out proxy, selected on required inner masks; no effect on observed normalization or singleton prediction",
+  "repeat_outer_gate": {
+    "passed": false,
+    "outer_ratios": {
+      "random": 1.022060754913371,
+      "low": 0.8552198439998987,
+      "sample-block": 1.0
+    },
+    "scope": "Outer artificial-mask candidate policy screen; use as release guard, not independent evidence for final full-data weight"
+  },
+  "repeat_proposed_weight": 0.5,
+  "material_gmf_applied": false
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "fold": 0,
+    "training_materials": [
+      "D04",
+      "D06",
+      "D12",
+      "D02",
+      "D08",
+      "D00",
+      "D11",
+      "D10",
+      "D05"
+    ],
+    "heldout_materials": [
+      "D01",
+      "D03",
+      "D13",
+      "D09",
+      "D07"
+    ],
+    "selected": "fixed",
+    "protein_candidates": {
+      "fixed": 60
+    }
+  },
+  {
+    "fold": 1,
+    "training_materials": [
+      "D01",
+      "D03",
+      "D13",
+      "D09",
+      "D07",
+      "D00",
+      "D11",
+      "D10",
+      "D05"
+    ],
+    "heldout_materials": [
+      "D04",
+      "D06",
+      "D12",
+      "D02",
+      "D08"
+    ],
+    "selected": "fixed",
+    "protein_candidates": {
+      "fixed": 60
+    }
+  },
+  {
+    "fold": 2,
+    "training_materials": [
+      "D01",
+      "D03",
+      "D13",
+      "D09",
+      "D07",
+      "D04",
+      "D06",
+      "D12",
+      "D02",
+      "D08"
+    ],
+    "heldout_materials": [
+      "D00",
+      "D11",
+      "D10",
+      "D05"
+    ],
+    "selected": "fixed",
+    "protein_candidates": {
+      "fixed": 60
+    }
+  }
+]

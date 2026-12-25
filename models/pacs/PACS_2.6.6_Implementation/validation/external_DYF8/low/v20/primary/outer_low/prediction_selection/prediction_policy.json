@@ -1,0 +1,10 @@
+{
+  "selected": "fixed_transport",
+  "inner_joint_to_fixed_ratio": {
+    "random": 1.0,
+    "low": 1.0
+  },
+  "reason": "Inner prediction evidence insufficient for joint refit; retain fixed raw predictor",
+  "threshold": 1.02,
+  "selection_scope": "Inner study holdouts only; not independent native missing truth"
+}

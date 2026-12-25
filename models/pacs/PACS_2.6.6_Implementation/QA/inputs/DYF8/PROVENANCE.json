@@ -1,0 +1,10 @@
+{
+  "scope": "Real DYF subset smoke test, not full proteome or independent performance validation; HELP AUC copied at 9 significant digits, protein original tabulated precision. Values transcribed from connector extraction; no claim of byte-identical raw files.",
+  "source": "https://github.com/HS-DE/PACS-97-HELPs/tree/main/test_data_sam/DYF_data_full",
+  "metadata_blob": "9cccc971f419779bf6aee0aefbac39a55f11a5f7",
+  "protein_blob": "5138dd8099f7a7698de2bc75029d31dda47cda35",
+  "help_blob": "e6a74e6955556c28aeb0b28a3c95af9de5707867",
+  "selection": "69 runs all metadata; 4 incompletely detected and 4 fully detected non-IG/non-TR proteins selected in first 399 matrix rows; 8 HELP targets with complete 69-run coverage sorted by peptide key, PASS, >=8 scan points, >=2 transitions, positive Accurate_AUC. No duplicate accepted targets.",
+  "assumptions": "Same QC pooled material across plates and fixed HELP input, based on previously described protocol; not independently confirmed in metadata. No independent evaluation materials, no native missing truth, no assertion of DIA-NN upstream normalization.",
+  "material_mapping": "GitHub all_sample_metadata.xlsx, blob ea239f6677866f081e43417724307c005a25896a; exact sample_name, matched all 54 run IDs; no suffix stripping"
+}

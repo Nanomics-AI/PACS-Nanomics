@@ -1,0 +1,11 @@
+# 仅复现旧版混合实验，不参与默认对比。在 PACS 技术校正后的尺度上插补，避免二次减去板效应。
+precursors: true
+min_study: 3
+helps: p8_7_complete_all
+seed: 12007
+rank: 2
+pipelines:
+  pacs_fill:
+    normalize: normalization-only
+    correct: null
+    impute: omicsGMF

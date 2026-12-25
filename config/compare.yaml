@@ -1,0 +1,18 @@
+# 两条独立流程共享输入，互不传递拟合结果。
+precursors: true
+filter: false
+min_study: 3
+helps: p8_7_complete_all
+seed: 12007
+rank: 2
+pipelines:
+  PACS:
+    # v2.6.6 的模式是累积的，运行最后一个启用的模式，保留各阶段矩阵。
+    normalize: normalization-only
+    correct: joint-normalization
+    impute: joint-imputation
+  omicsGMF:
+    # 使用筛选后的 log2 矩阵。若要额外做中位数归一化，可显式改为 median。
+    normalize: null
+    correct: omicsGMF
+    impute: omicsGMF

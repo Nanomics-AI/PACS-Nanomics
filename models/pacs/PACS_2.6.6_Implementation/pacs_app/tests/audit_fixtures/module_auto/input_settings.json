@@ -1,0 +1,9 @@
+{
+  "protein_scale": "log2",
+  "help_scale": "log2",
+  "help_spike_mode": "fixed",
+  "detection_mode": "mar",
+  "seed": 183,
+  "modules_file": "modules.csv",
+  "routine_module_penalty": "auto"
+}

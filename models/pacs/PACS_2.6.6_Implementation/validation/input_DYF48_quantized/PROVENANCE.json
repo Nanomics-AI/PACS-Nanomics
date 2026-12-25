@@ -1,0 +1,5 @@
+{
+  "protein_source_sha": "5138dd8099f7a7698de2bc75029d31dda47cda35",
+  "scope": "48 actual DYF protein groups, row identifiers are source TSV line numbers. 16 systematic quantiles per abundance tertile among proteins >=18 study and >=25 total observations. Log2 intensity quantized per protein to 254 intervals, max error <=0.016576 log2, missingness exact per bridge. Only 8 archived HELP targets (not all 85); metadata identical to archived DYF8. Not byte-exact full proteome.",
+  "n": 48
+}

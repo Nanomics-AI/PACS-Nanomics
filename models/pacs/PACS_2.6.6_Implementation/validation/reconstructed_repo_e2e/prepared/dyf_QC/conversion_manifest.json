@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "protein": "a975d857a59edbdfee998511f756b24b9741177af52d9ba1f11e2d2469dc080c",
+    "help_report": "4969d1d2fb12f4f4a0f6bcb07887d80d24c49b137079fbff0643c37f8f981255",
+    "metadata": "966b55c5e6cfb65a7149e19bfc19705afceb06a9a3706cbc51f4439289f86ff2",
+    "role_map": "d231a65a5677073ecfa01bcf901c48d77900e74cba90925070e53bc65cfe4f91"
+  },
+  "role_mapping": {
+    "QC": {
+      "role": "calibration",
+      "material_column": "original_biological_sample"
+    },
+    "sample": {
+      "role": "study",
+      "material_column": "original_biological_sample"
+    }
+  },
+  "scan_points": 8,
+  "HELP_target": "Peptide_Key",
+  "removed_explicit_protein_ids": [],
+  "excluded_run_ids": [],
+  "protein_scale": "linear",
+  "HELP_spike_mode": "fixed",
+  "warning": "Caller must confirm same-material QC assignments, actual HELP amounts and upstream DIA-NN normalization."
+}

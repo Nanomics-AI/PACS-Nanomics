@@ -1,0 +1,35 @@
+{
+  "source": {
+    "reference": "source_reference.csv",
+    "assay": "source_assay.csv",
+    "pairs": "source_pairs.csv",
+    "reference_orientation": "protein-by-run",
+    "assay_orientation": "protein-by-run",
+    "reference_scale": "linear",
+    "assay_scale": "linear",
+    "reference_basis": "independent_reference_proxy",
+    "reference_scale_evidence": "REPLACE WITH ACTUAL INDEPENDENT SCALE VALIDATION"
+  },
+  "target": {
+    "reference": "target_reference.csv",
+    "assay": "target_assay.csv",
+    "pairs": "target_pairs.csv",
+    "reference_orientation": "protein-by-run",
+    "assay_orientation": "protein-by-run",
+    "reference_scale": "linear",
+    "assay_scale": "linear",
+    "reference_basis": "independent_reference_proxy",
+    "reference_scale_evidence": "REPLACE WITH ACTUAL INDEPENDENT SCALE VALIDATION"
+  },
+  "validation": {
+    "reference": "validation_reference.csv",
+    "assay": "validation_assay.csv",
+    "pairs": "validation_pairs.csv",
+    "reference_orientation": "protein-by-run",
+    "assay_orientation": "protein-by-run",
+    "reference_scale": "linear",
+    "assay_scale": "linear",
+    "reference_basis": "independent_reference_proxy",
+    "reference_scale_evidence": "REPLACE WITH ACTUAL INDEPENDENT SCALE VALIDATION"
+  }
+}

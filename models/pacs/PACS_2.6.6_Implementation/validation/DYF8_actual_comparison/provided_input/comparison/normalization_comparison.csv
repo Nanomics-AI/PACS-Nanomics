@@ -1,0 +1,19 @@
+role,model,scope,n_original_samples,matched_pair_cells,mean_sample_rmse_log2,median_sample_CV_pct,status
+calibration,Raw,all,1,798,0.5037476209539131,20.217398832708877,descriptive matched observed
+calibration,Raw,cross,1,570,0.5131933157981062,20.217398832708877,descriptive matched observed
+calibration,Raw,within,1,228,0.4793197066769828,20.217398832708877,descriptive matched observed
+calibration,PACS 2.0,all,1,798,0.40606723389316207,13.505683851795828,descriptive matched observed
+calibration,PACS 2.0,cross,1,570,0.39039085426968223,13.505683851795828,descriptive matched observed
+calibration,PACS 2.0,within,1,228,0.44283693026013904,13.505683851795828,descriptive matched observed
+calibration,Implementation,all,1,798,0.40606723389316207,13.505683851795828,descriptive matched observed
+calibration,Implementation,cross,1,570,0.39039085426968223,13.505683851795828,descriptive matched observed
+calibration,Implementation,within,1,228,0.44283693026013904,13.505683851795828,descriptive matched observed
+study,Raw,all,20,317,0.6023808673639929,11.012532371963154,descriptive matched observed
+study,Raw,cross,20,317,0.6023808673639929,11.012532371963154,descriptive matched observed
+study,Raw,within,0,0,,,not assessable: no verified repeated biological samples
+study,PACS 2.0,all,20,317,0.6047066169584511,10.387915066537076,descriptive matched observed
+study,PACS 2.0,cross,20,317,0.6047066169584511,10.387915066537076,descriptive matched observed
+study,PACS 2.0,within,0,0,,,not assessable: no verified repeated biological samples
+study,Implementation,all,20,317,0.6047066169584511,10.387915066537076,descriptive matched observed
+study,Implementation,cross,20,317,0.6047066169584511,10.387915066537076,descriptive matched observed
+study,Implementation,within,0,0,,,not assessable: no verified repeated biological samples

@@ -1,0 +1,259 @@
+{
+  "software_version": "2.6.6rc1",
+  "version": "PACS 2.0 Repeat-Anchored RC",
+  "profile": "routine-qc",
+  "mode": "joint-imputation",
+  "requested_mode": "joint-imputation",
+  "completion_status": "complete",
+  "gmf_error": null,
+  "detection_mode": "MAR-only",
+  "data": "user-provided; provenance unverified",
+  "status": "research use; no clinical validation",
+  "scientific_release_status": "NOT VALIDATED: independent biological ground truth and real-cohort release review required",
+  "scientific_review": {
+    "scientific_release": "NOT VALIDATED",
+    "independent_technical_gate": null,
+    "adaptive_masked_prediction_gate": "passed noninferiority (2% tolerance)",
+    "selected_predictor_to_fixed_rmse_ratio": {
+      "random": 1.0,
+      "low": 1.0
+    },
+    "adaptive_to_fixed_rmse_ratio": {
+      "random": 1.0,
+      "low": 1.0
+    },
+    "detection_validation": {
+      "requested": "mar",
+      "used": "MAR-only",
+      "validation": "not assessed"
+    },
+    "biological_recovery": "not assessed: independent known biological truth required",
+    "off_target_error": "not assessed: independent known unaffected proteins required",
+    "mixed_perturbation": "not assessed: independent known technical and biological truth required",
+    "note": "No post-hoc model switching using locked evaluation. Research outputs are not approved production measurements; thresholds are predeclared research defaults.",
+    "study_material_repeatability": {
+      "repeated_materials": 20,
+      "triple_or_more": 14,
+      "status": "descriptive same-cohort metrics; see separate crossfit evidence"
+    },
+    "study_transfer": {
+      "pooled_response_candidate_enabled": false,
+      "attempted": true,
+      "accepted": false,
+      "scope": "Nested grouped Study-material CV; internal release gate, not independent external validation",
+      "minimum_materials": 9,
+      "policy": "Study cross-plate RMSE < 0.99 fixed; >=60% materials improved; worst <=1.10 or maximum absolute RMSE increase <=0.05 log2; within-plate <=1.02 when measurable; must also improve raw cross-plate mean ratio by 1%",
+      "n_repeated_materials": 20,
+      "excluded_conflicting_group_ids": [],
+      "unsupported_study_runs": 0,
+      "design_support": "QC-centered HELP reference; Study training-material range and QC plate membership gate; no held-out endogenous values used",
+      "estimated_statistics_bytes": 143360,
+      "outer_score": {
+        "cross_ratio": 1.0,
+        "within_ratio": null,
+        "improved_fraction": 0.0,
+        "worst_ratio": 1.0,
+        "max_excess_log2": 0.0,
+        "n_cross": 20
+      },
+      "outer_vs_raw": {
+        "cross_ratio": 1.0394520281902049,
+        "within_ratio": null,
+        "improved_fraction": 0.6,
+        "worst_ratio": 1.486334670135846,
+        "max_excess_log2": 0.20544171907931524,
+        "n_cross": 20
+      },
+      "reason": "Material-held-out transfer gate failed; use Fixed T0 for Study"
+    },
+    "repeat_latent": {
+      "attempted": false,
+      "accepted": false,
+      "scope": "Nested held-out material loading training; five disjoint protein folds within target material; same-material observed log2 mean preservation relative to QC T0; internal, not external validation",
+      "min_proteins": 40,
+      "min_crossplate_materials": 9,
+      "anchor_ridge": 0.1,
+      "policy": "Must improve mean cross-plate RMSE vs QC T0 by 1%, vs raw by 1%, improve >=60% materials; worst <=1.10 or max excess <=0.05 log2; within <=1.02 when available; compare accepted Study transfer on matched materials.",
+      "reason": "Fewer than 40 proteins; cross-protein anchor prediction withheld"
+    },
+    "help_guided_repeat": {
+      "attempted": false
+    },
+    "hybrid_repeat": {
+      "attempted": false
+    }
+  },
+  "primary_audit": {
+    "selected": "HELP + plate / QC residual MAR-only GMF rank 4",
+    "base": "HELP + plate",
+    "converged": true,
+    "gmf_executed": true,
+    "technical_update": {
+      "attempted": true,
+      "accepted": true,
+      "applied_proteins": 6,
+      "applied_joint_proteins": 0,
+      "scope": "QC updates plus separately gated Study transport and repeat-only latent correction; GMF refit at selected offsets",
+      "anchor": 16.0,
+      "ridge": 32.0,
+      "rank": 4,
+      "selection_policy": "protein-specific QC-supported mixtures; group contrast diagnostic only",
+      "group_guard": {
+        "assessed": false,
+        "passed": true,
+        "reason": "No sufficiently observed known group contrast",
+        "used_for_acceptance": false
+      },
+      "candidate_delta_rms_log2": 0.06237248901504337,
+      "study_increment_vs_qc_residual_rms_log2": 0.014721328449318656,
+      "joint_available": true,
+      "protein_candidates": {
+        "0": 2,
+        "1": 1,
+        "2": 4,
+        "3": 0,
+        "4": 1
+      },
+      "qc_only_proteins": 5,
+      "joint_proteins": 1,
+      "accepted_delta_rms_log2": 0.0,
+      "accepted_study_increment_rms_log2": 0.0,
+      "reason": "Material-held-out transfer gate failed; use Fixed T0 for Study",
+      "selected_gmf_converged": true,
+      "study_gmf_refit_reused": true,
+      "study_transfer": {
+        "pooled_response_candidate_enabled": false,
+        "attempted": true,
+        "accepted": false,
+        "scope": "Nested grouped Study-material CV; internal release gate, not independent external validation",
+        "minimum_materials": 9,
+        "policy": "Study cross-plate RMSE < 0.99 fixed; >=60% materials improved; worst <=1.10 or maximum absolute RMSE increase <=0.05 log2; within-plate <=1.02 when measurable; must also improve raw cross-plate mean ratio by 1%",
+        "n_repeated_materials": 20,
+        "excluded_conflicting_group_ids": [],
+        "unsupported_study_runs": 0,
+        "design_support": "QC-centered HELP reference; Study training-material range and QC plate membership gate; no held-out endogenous values used",
+        "estimated_statistics_bytes": 143360,
+        "outer_score": {
+          "cross_ratio": 1.0,
+          "within_ratio": null,
+          "improved_fraction": 0.0,
+          "worst_ratio": 1.0,
+          "max_excess_log2": 0.0,
+          "n_cross": 20
+        },
+        "outer_vs_raw": {
+          "cross_ratio": 1.0394520281902049,
+          "within_ratio": null,
+          "improved_fraction": 0.6,
+          "worst_ratio": 1.486334670135846,
+          "max_excess_log2": 0.20544171907931524,
+          "n_cross": 20
+        },
+        "reason": "Material-held-out transfer gate failed; use Fixed T0 for Study"
+      },
+      "repeat_latent": {
+        "attempted": false,
+        "accepted": false,
+        "scope": "Nested held-out material loading training; five disjoint protein folds within target material; same-material observed log2 mean preservation relative to QC T0; internal, not external validation",
+        "min_proteins": 40,
+        "min_crossplate_materials": 9,
+        "anchor_ridge": 0.1,
+        "policy": "Must improve mean cross-plate RMSE vs QC T0 by 1%, vs raw by 1%, improve >=60% materials; worst <=1.10 or max excess <=0.05 log2; within <=1.02 when available; compare accepted Study transfer on matched materials.",
+        "reason": "Fewer than 40 proteins; cross-protein anchor prediction withheld"
+      },
+      "legacy_qc_selected_study_increment_rms_log2": 0.051712072582630594,
+      "legacy_group_guard": {
+        "assessed": false,
+        "passed": true,
+        "reason": "No sufficiently observed known group contrast",
+        "used_for_acceptance": false
+      },
+      "final_qc_increment_rms_log2": 0.05744220977945921
+    },
+    "qc_plate_guard": {
+      "attempted": false,
+      "accepted": false,
+      "reason": "opt-in not requested"
+    },
+    "qc_crossfit_pair_audit": {
+      "scope": "Same QC selection folds, both members of each pair held out; not external validation. Calibration is unchanged.",
+      "selected_family": "HELP + plate",
+      "assessment": {
+        "cross": {
+          "raw_RMSE": 0.5201125636146046,
+          "selected_RMSE": 0.5129907647112109,
+          "ratio": 0.9863071969384865,
+          "matched_cells": 175
+        },
+        "within": {
+          "raw_RMSE": 0.4257364940854379,
+          "selected_RMSE": 0.4242939318059444,
+          "ratio": 0.9966116076504261,
+          "matched_cells": 53
+        }
+      },
+      "passed": false
+    },
+    "scope": "QC calibration and nested repeated-Study-material transfer when supported; external validation required",
+    "variance_research": null,
+    "module_penalty": 0.0,
+    "adaptive_variance": false,
+    "detection": {
+      "requested": "mar",
+      "used": "MAR-only",
+      "validation": "not assessed"
+    }
+  },
+  "integrity": {
+    "observed_preserved": true,
+    "missing_mask_preserved": true,
+    "finite_offsets": true,
+    "study_runs": 54,
+    "features": 8,
+    "native_missing": 45,
+    "unfilled_native": 0,
+    "imputation_exported": true
+  },
+  "independent_technical_gate": null,
+  "warnings": [
+    "Routine repeated-QC calibration; optional repeated-study transfer evaluated by nested material folds; no external validation.",
+    "QC cross-fit selects a candidate using held-out runs from the same materials, not held-out donors.",
+    "Out-of-support rows receive zero correction; zero correction does not certify measurement accuracy.",
+    "Known biological recovery, off-target error and mixed perturbation not assessed on this customer dataset.",
+    "Fully held-out QC-pair validation did not establish independent improvement of the selected fixed calibration family; inspect QC_crossfit_pair_audit.json. Existing calibration retained; this is not scientific release evidence.",
+    "Repeat-assisted predictor withheld: required outer masks did not support noninferiority. Original GMF predictor retained.",
+    "Study-informed joint candidate: Material-held-out transfer gate failed; use Fixed T0 for Study. Study transfer gate uses nested material folds when supported; external biological validation remains required. See joint_update_audit.json.",
+    "MAR-only GMF. Outer heldout.csv reruns study-dependent adaptive correction on masked study inputs; artificial masks are not native-missing truth. Native missing abundance accuracy not established."
+  ],
+  "study_support_flags": {
+    "correction_withheld": 11
+  },
+  "seed": 183,
+  "reporting": {
+    "workbook": "PACS_Protein_Quantification.xlsx",
+    "html": "PACS_Analysis_Report.html",
+    "pdf": "PACS_Analysis_Report.pdf",
+    "observed": 387,
+    "imputed": 45,
+    "remaining_missing": 0,
+    "parquet_exported": false,
+    "excel_skipped_sheets": [],
+    "warnings": [
+      "Routine repeated-QC calibration; optional repeated-study transfer evaluated by nested material folds; no external validation.",
+      "QC cross-fit selects a candidate using held-out runs from the same materials, not held-out donors.",
+      "Out-of-support rows receive zero correction; zero correction does not certify measurement accuracy.",
+      "Known biological recovery, off-target error and mixed perturbation not assessed on this customer dataset.",
+      "Fully held-out QC-pair validation did not establish independent improvement of the selected fixed calibration family; inspect QC_crossfit_pair_audit.json. Existing calibration retained; this is not scientific release evidence.",
+      "Repeat-assisted predictor withheld: required outer masks did not support noninferiority. Original GMF predictor retained.",
+      "Study-informed joint candidate: Material-held-out transfer gate failed; use Fixed T0 for Study. Study transfer gate uses nested material folds when supported; external biological validation remains required. See joint_update_audit.json.",
+      "MAR-only GMF. Outer heldout.csv reruns study-dependent adaptive correction on masked study inputs; artificial masks are not native-missing truth. Native missing abundance accuracy not established.",
+      "Parquet unavailable; portable NPZ and CSV exported instead."
+    ]
+  },
+  "input_sha256": {
+    "protein": "79e753e2c314a3421fd95f0268900e125778d49a0d2a955cb72976b5ccf4a24d",
+    "HELP": "4f52ed8f694feaf3b388d323d9831582401721bdd6bc5e6a7728379f73cbcddc",
+    "metadata": "ec2a92ee1578177d8a126f0c6f16b1666f259e830f8eac64362a1a80fcc3cd8c",
+    "settings": "76c9bb47a48c5209dfe517cc4805392bf9a73259d6cca42217068545e81b6edb"
+  }
+}

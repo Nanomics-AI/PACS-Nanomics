@@ -1,0 +1,48 @@
+{
+  "version": "2.3-covariate-gmf-RC",
+  "profile": "covariate-gmf",
+  "requested_mode": "normalization-only",
+  "mode": "normalization-only",
+  "completion_status": "complete",
+  "data": "study supplied",
+  "input_sha256": {
+    "protein": "ba7e337631a10b8e4149d048b73d5efd534e263d89e79aa73ea9e48aa551876e",
+    "metadata": "b91952a7839b6538ca86132afcefa4c576f1bea4e0fbe6b350004f72fe865597",
+    "settings": "7c0a5d69d03c6c9bc4d99ea73846b07e8a988b714bcc51e53d624d1a3924ee6c"
+  },
+  "scientific_review": {
+    "adaptive_masked_prediction_gate": "not assessed"
+  },
+  "covariate_gmf": {
+    "technical_covariates": [
+      "plate"
+    ],
+    "biological_covariates": [],
+    "technical_columns": [
+      "plate=2",
+      "plate=3"
+    ],
+    "technical_identified": true,
+    "reason": "identified conditional on declared covariates; not causal proof",
+    "protected_design_rank": 20,
+    "protected_biology_rank": 1,
+    "repeated_materials": 20,
+    "disease_labels_in_predictor": false,
+    "protected_covariates_for_veto_only": [
+      "biological_group"
+    ],
+    "material_effect": "Penalized material deviations shrink toward protected biological baseline; unobserved material-protein has zero deviation",
+    "technical_screen": "Partial F conditional on declared biology/material; BH q<=0.10; training screen, not external causation evidence",
+    "proteins_identifiable": 8,
+    "proteins_eligible_for_technical": 2,
+    "technical_offset_rms": 0.11389857103079928,
+    "selected_rank": 0,
+    "repeat_weight": 0.0,
+    "converged": true,
+    "gradient_check": 3.5526491718656556e-10,
+    "HELP_used": false,
+    "QC_used": false,
+    "identifiability_warning": "Unmeasured biological/technical confounding cannot be resolved without anchors; latent and feature terms retained, not subtracted.",
+    "mode": "normalization-only"
+  }
+}

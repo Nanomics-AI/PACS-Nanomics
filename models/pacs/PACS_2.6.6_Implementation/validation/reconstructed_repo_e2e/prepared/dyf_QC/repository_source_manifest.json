@@ -1,0 +1,23 @@
+{
+  "dataset": "dyf",
+  "QC_reference": "QC",
+  "source_sha256": {
+    "test_data_sam/DYF_data_full/pg_matrix.tsv": "a975d857a59edbdfee998511f756b24b9741177af52d9ba1f11e2d2469dc080c",
+    "test_data_sam/DYF_data_full/Accurate_Quantification_Report_v4_HELPsTest_filtered.xlsx": "4969d1d2fb12f4f4a0f6bcb07887d80d24c49b137079fbff0643c37f8f981255",
+    "test_data_sam/DYF_data_full/metadata.xlsx": "e317c9dc590e1cce893ea3e40154324137b2fc12210c08d9d05cb56c9ce99068"
+  },
+  "metadata_sheet": "Sheet1",
+  "HELP_sheet": "Sheet1",
+  "role_mapping": {
+    "QC": {
+      "role": "calibration",
+      "material_column": "original_biological_sample"
+    },
+    "sample": {
+      "role": "study",
+      "material_column": "original_biological_sample"
+    }
+  },
+  "verified_DYF_material_map_SHA256": "66170054d0257833e75c321af005f1a009bb69b80936ca02a5824600c4850925",
+  "warning": "Confirm fixed spike amount, upstream normalization, and explicit HELP-derived protein exclusion. Suchuang patient repeats are not assumed. QC types kept separate."
+}

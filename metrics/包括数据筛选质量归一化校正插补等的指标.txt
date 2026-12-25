@@ -1,0 +1,16 @@
+包括数据筛选、质量、归一化、校正、插补等的指标
+
+本目录（metrics/）存放所有「质量指标」的计算，覆盖整个处理链路：
+
+1. 数据筛选指标 —— 前体（peptide）/ 蛋白筛选后的完整性、覆盖度等。
+2. 质量指标 —— QC CV、缺失率等衡量数据质量的指标。
+3. 归一化指标 —— 中位数归一化等步骤前后的效果评估。
+4. 校正指标 —— 板效应（plate）校正后的效果评估，注意，重复测样设计的话，还会用 study CV 作为校正指标。
+5. 插补指标 —— 缺失值补全质量（见 metrics/imputation/）。当前impution simulation遵循omicsGMF paper的设计，alpha delta等。
+6. 差异分析 —— 无生物信息分组跳过。
+
+
+原则：
+- 每个阶段（filtered / normalized / corrected / imputed）算对应指标。
+- 指标只负责「算」，报告和可视化交给 report/ 做。
+- 指标输入是各阶段的矩阵 + meta，输出是结构化数值（便于 results.json 汇总）。

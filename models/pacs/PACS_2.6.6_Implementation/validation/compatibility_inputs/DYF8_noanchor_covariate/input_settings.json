@@ -1,0 +1,12 @@
+{
+  "protein_scale": "linear",
+  "detection_mode": "mar",
+  "seed": 183,
+  "help_file": null,
+  "technical_covariates": [
+    "plate"
+  ],
+  "biological_covariates": [
+    "biological_group"
+  ]
+}

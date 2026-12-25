@@ -1,0 +1,32 @@
+scope,metric,model,value,n,matched_pairs
+QC,same_sample_pair_RMSE_all,Raw,0.5037476209539131,1,798.0
+QC,same_sample_pair_RMSE_cross,Raw,0.5131933157981062,1,570.0
+QC,same_sample_pair_RMSE_within,Raw,0.47931970667698287,1,228.0
+QC,within_sample_centered_RMS,Raw,0.3490726908733002,117,
+QC,same_sample_pair_RMSE_all,Fixed T0,0.42331437793465676,1,798.0
+QC,same_sample_pair_RMSE_cross,Fixed T0,0.40900946200556915,1,570.0
+QC,same_sample_pair_RMSE_within,Fixed T0,0.4571223785339174,1,228.0
+QC,within_sample_centered_RMS,Fixed T0,0.294154082077533,117,
+QC,same_sample_pair_RMSE_all,PACS,0.4060705223454185,1,798.0
+QC,same_sample_pair_RMSE_cross,PACS,0.39039348484852554,1,570.0
+QC,same_sample_pair_RMSE_within,PACS,0.4428416865903024,1,228.0
+QC,within_sample_centered_RMS,PACS,0.282147668382754,117,
+QC,technical_PCA_centered_energy_in_raw_PC1_2,Raw,0.6593369550531754,8,
+QC,technical_PCA_centered_energy_in_raw_PC1_2,Fixed T0,0.7333336463850592,8,
+QC,technical_PCA_centered_energy_in_raw_PC1_2,PACS,0.7447320192059099,8,
+Study,same_sample_pair_RMSE_all,Raw,0.6120617016953794,20,252.0
+Study,same_sample_pair_RMSE_cross,Raw,0.6120617016953794,20,252.0
+Study,within_sample_centered_RMS,Raw,0.3665164880605154,315,
+Study,same_sample_pair_RMSE_all,Fixed T0,0.6218725912017724,20,252.0
+Study,same_sample_pair_RMSE_cross,Fixed T0,0.6218725912017724,20,252.0
+Study,within_sample_centered_RMS,Fixed T0,0.36524676694313335,315,
+Study,same_sample_pair_RMSE_all,PACS,0.6218725912017724,20,252.0
+Study,same_sample_pair_RMSE_cross,PACS,0.6218725912017724,20,252.0
+Study,within_sample_centered_RMS,PACS,0.36524676694313335,315,
+Study,technical_PCA_centered_energy_in_raw_PC1_2,Raw,0.9750131653436912,3,
+Study,technical_PCA_centered_energy_in_raw_PC1_2,Fixed T0,0.9703779782324193,3,
+Study,technical_PCA_centered_energy_in_raw_PC1_2,PACS,0.9703779782324193,3,
+Study latent,centered_energy_in_raw_PC1_2,Raw GMF,0.9999999999999996,54,
+Study latent,within_sample_latent_RMS,Raw GMF,0.15668510035112337,432,
+Study latent,centered_energy_in_raw_PC1_2,Selected GMF,0.9991087045716086,54,
+Study latent,within_sample_latent_RMS,Selected GMF,0.1514119318234076,432,

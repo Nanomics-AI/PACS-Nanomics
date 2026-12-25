@@ -1,0 +1,9 @@
+split,mask,observed,masked,train_observed,empty_train_rows,empty_train_proteins,unsupported_holdouts,disconnected_holdouts
+outer,random,343,38,305,0,0,0,0
+213,random,305,31,274,0,0,0,0
+213,low,305,27,278,0,0,0,0
+outer,low,343,39,304,0,0,0,0
+214,random,304,36,268,0,0,0,0
+214,low,304,24,280,0,0,0,0
+233,random,343,50,293,0,0,0,0
+233,low,343,34,309,0,0,0,0

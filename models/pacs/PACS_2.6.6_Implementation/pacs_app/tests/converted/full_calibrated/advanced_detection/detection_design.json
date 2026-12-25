@@ -1,0 +1,35 @@
+{
+  "source": {
+    "reference": "source_reference.csv",
+    "assay": "source_assay.csv",
+    "pairs": "source_pairs.csv",
+    "reference_orientation": "run-by-protein",
+    "assay_orientation": "run-by-protein",
+    "reference_scale": "log2",
+    "assay_scale": "log2",
+    "reference_basis": "known_expected_raw_log2",
+    "reference_scale_evidence": "SYNTHETIC SOFTWARE TEST FIXTURE ONLY; historical known generated values, no actual experiment"
+  },
+  "target": {
+    "reference": "target_reference.csv",
+    "assay": "target_assay.csv",
+    "pairs": "target_pairs.csv",
+    "reference_orientation": "run-by-protein",
+    "assay_orientation": "run-by-protein",
+    "reference_scale": "log2",
+    "assay_scale": "log2",
+    "reference_basis": "known_expected_raw_log2",
+    "reference_scale_evidence": "SYNTHETIC SOFTWARE TEST FIXTURE ONLY; historical known generated values, no actual experiment"
+  },
+  "validation": {
+    "reference": "validation_reference.csv",
+    "assay": "validation_assay.csv",
+    "pairs": "validation_pairs.csv",
+    "reference_orientation": "run-by-protein",
+    "assay_orientation": "run-by-protein",
+    "reference_scale": "log2",
+    "assay_scale": "log2",
+    "reference_basis": "known_expected_raw_log2",
+    "reference_scale_evidence": "SYNTHETIC SOFTWARE TEST FIXTURE ONLY; historical known generated values, no actual experiment"
+  }
+}

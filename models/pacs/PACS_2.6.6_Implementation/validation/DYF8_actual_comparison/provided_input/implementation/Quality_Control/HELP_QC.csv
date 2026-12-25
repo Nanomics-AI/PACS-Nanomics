@@ -1,0 +1,9 @@
+help_id,study_coverage_pct,study_median_log2,QC_scope,QC_material_median_CV_pct
+AADDTWEPFASGK|701.8219|z2,100.0,23.904845227842927,Calibration QC (in-sample; not independent),8.98705817111861
+AAISGENAGLVR|584.3214|z2,100.0,25.142029320616942,Calibration QC (in-sample; not independent),6.82522552125735
+AHVDALR|396.2235|z2,100.0,23.867186142645327,Calibration QC (in-sample; not independent),7.267208391814582
+AIGYLNTGYQR|633.3293|z2,100.0,24.483025614646657,Calibration QC (in-sample; not independent),4.668853840983702
+ALDFAVGEYNK|617.8133|z2,100.0,23.528851030682596,Calibration QC (in-sample; not independent),10.812079544389771
+ALLAFQESK|507.7891|z2,100.0,25.539391761989144,Calibration QC (in-sample; not independent),5.394111059559198
+ATVVYQGER|516.771|z2,100.0,25.027219378741442,Calibration QC (in-sample; not independent),5.134759478398822
+ATWSGAVLAGR|549.8001|z2,100.0,24.430697079426885,Calibration QC (in-sample; not independent),4.545196181244728

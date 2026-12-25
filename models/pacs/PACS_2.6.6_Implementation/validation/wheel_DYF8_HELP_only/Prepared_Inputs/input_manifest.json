@@ -1,0 +1,10 @@
+{
+  "input_sha256": {
+    "protein": "ba7e337631a10b8e4149d048b73d5efd534e263d89e79aa73ea9e48aa551876e",
+    "metadata": "b91952a7839b6538ca86132afcefa4c576f1bea4e0fbe6b350004f72fe865597",
+    "settings": "c0fe43f3ab0ae243fcc831fcab51606d925b8e8da4053673747ec0e196bfcde0",
+    "HELP": "87fded0f168d025b07f276d17d1ec94c89739cc9481ffa058bda83cd44ece9a2"
+  },
+  "runs": 54,
+  "proteins": 8
+}

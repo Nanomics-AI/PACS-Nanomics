@@ -1,0 +1,37 @@
+{
+  "release": "2.6.5rc1",
+  "core_solver": "2.6.4 unchanged; experimental candidates never adopted",
+  "regression_tests": {
+    "passed": 104,
+    "failed": 0
+  },
+  "installed_wheel": {
+    "sha256": "9ed2e166172a61844046de6415ebeee8f1eff68927a41bb8bd5e78891d965f69",
+    "version_check": "PASS",
+    "input_check": "PASS",
+    "DYF8_normalization_only": "exit 0",
+    "dependencies": "host scientific environment via .pth; fresh dependency installation and Windows/macOS not tested",
+    "comparison_to_264_normalization_only": {
+      "technical_offsets.csv": {
+        "exact_equal": true,
+        "max_abs_difference": 0.0,
+        "same_missingness": true
+      },
+      "normalized_observed.csv": {
+        "exact_equal": true,
+        "max_abs_difference": 0.0,
+        "same_missingness": true
+      }
+    }
+  },
+  "repository_converter": {
+    "DYF_reconstructed_real_subset_fixture": "exit 0; matched all 69 run IDs and material/plate mappings; protein values and missingness exactly equal; HELP max difference 3.552713678800501e-15",
+    "Suchuang_mapping": "unit tests only; actual full raw Excel pipeline not run"
+  },
+  "science": {
+    "DYF_full": "independent repeat-only JS, original precision; no HELP/QC offsets",
+    "Suchuang_full": "independent plate-only coupling; complete HELP+plate run timed out",
+    "synthetic_truth": "component truth check; candidates rejected for deployment",
+    "release_gate": "not passed; full raw Python pipelines and independent truth not demonstrated"
+  }
+}

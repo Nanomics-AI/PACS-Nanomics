@@ -1,0 +1,3 @@
+seed,mask,model,mask_sha256,n_masked,n_predicted,coverage,rmse_raw_log2
+90211,low,v20,e3166e4f6b98ce739ff9974fd50cbd06d2db4c1596e114d8c214cafde0bdd6f9,47,47,1.0,0.7763295072279134
+90211,low,implementation,e3166e4f6b98ce739ff9974fd50cbd06d2db4c1596e114d8c214cafde0bdd6f9,47,47,1.0,0.7763295072279134

@@ -1,0 +1,82 @@
+{
+  "attempted": true,
+  "accepted": true,
+  "applied_proteins": 6,
+  "applied_joint_proteins": 0,
+  "scope": "QC updates plus separately gated Study transport and repeat-only latent correction; GMF refit at selected offsets",
+  "anchor": 16.0,
+  "ridge": 32.0,
+  "rank": 1,
+  "selection_policy": "protein-specific QC-supported mixtures; group contrast diagnostic only",
+  "group_guard": {
+    "assessed": false,
+    "passed": true,
+    "reason": "No sufficiently observed known group contrast",
+    "used_for_acceptance": false
+  },
+  "candidate_delta_rms_log2": 0.06418919802349299,
+  "study_increment_vs_qc_residual_rms_log2": 0.015237951259994045,
+  "joint_available": true,
+  "protein_candidates": {
+    "0": 2,
+    "1": 1,
+    "2": 4,
+    "3": 0,
+    "4": 1
+  },
+  "qc_only_proteins": 5,
+  "joint_proteins": 1,
+  "accepted_delta_rms_log2": 0.0,
+  "accepted_study_increment_rms_log2": 0.0,
+  "reason": "Material-held-out transfer gate failed; use Fixed T0 for Study",
+  "selected_gmf_converged": true,
+  "study_gmf_refit_reused": true,
+  "study_transfer": {
+    "pooled_response_candidate_enabled": false,
+    "attempted": true,
+    "accepted": false,
+    "scope": "Nested grouped Study-material CV; internal release gate, not independent external validation",
+    "minimum_materials": 9,
+    "policy": "Study cross-plate RMSE < 0.99 fixed; >=60% materials improved; worst <=1.10 or maximum absolute RMSE increase <=0.05 log2; within-plate <=1.02 when measurable; must also improve raw cross-plate mean ratio by 1%",
+    "n_repeated_materials": 20,
+    "excluded_conflicting_group_ids": [],
+    "unsupported_study_runs": 0,
+    "design_support": "QC-centered HELP reference; Study training-material range and QC plate membership gate; no held-out endogenous values used",
+    "estimated_statistics_bytes": 143360,
+    "outer_score": {
+      "cross_ratio": 1.0,
+      "within_ratio": null,
+      "improved_fraction": 0.0,
+      "worst_ratio": 1.0,
+      "max_excess_log2": 0.0,
+      "n_cross": 20
+    },
+    "outer_vs_raw": {
+      "cross_ratio": 1.1448791597777723,
+      "within_ratio": null,
+      "improved_fraction": 0.55,
+      "worst_ratio": 2.2688374871047765,
+      "max_excess_log2": 0.29042654966078396,
+      "n_cross": 20
+    },
+    "reason": "Material-held-out transfer gate failed; use Fixed T0 for Study"
+  },
+  "repeat_latent": {
+    "attempted": false,
+    "accepted": false,
+    "scope": "Nested held-out material loading training; five disjoint protein folds within target material; same-material observed log2 mean preservation relative to QC T0; internal, not external validation",
+    "min_proteins": 40,
+    "min_crossplate_materials": 9,
+    "anchor_ridge": 0.1,
+    "policy": "Must improve mean cross-plate RMSE vs QC T0 by 1%, vs raw by 1%, improve >=60% materials; worst <=1.10 or max excess <=0.05 log2; within <=1.02 when available; compare accepted Study transfer on matched materials.",
+    "reason": "Fewer than 40 proteins; cross-protein anchor prediction withheld"
+  },
+  "legacy_qc_selected_study_increment_rms_log2": 0.051724186876016924,
+  "legacy_group_guard": {
+    "assessed": false,
+    "passed": true,
+    "reason": "No sufficiently observed known group contrast",
+    "used_for_acceptance": false
+  },
+  "final_qc_increment_rms_log2": 0.05746604532351142
+}

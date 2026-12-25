@@ -1,0 +1,95 @@
+[
+  {
+    "fold": 0,
+    "training_materials": [
+      "S-012_2",
+      "S-015_2",
+      "S-398_3",
+      "DZ-481_3",
+      "DZ-485_3",
+      "S-301_1",
+      "DZ-414_3",
+      "DZ-498_3",
+      "S-057_1",
+      "DZ-138_1",
+      "S-289_1",
+      "S-290_1"
+    ],
+    "heldout_materials": [
+      "S-006_1",
+      "DZ-139_1",
+      "DZ-484_3",
+      "S-406_3",
+      "DZ-496_3",
+      "DZ-453_3",
+      "S-030_2"
+    ],
+    "selected": "plate_direct_ridge1_weight1",
+    "protein_candidates": {
+      "plate_direct_ridge1_weight1": 8
+    }
+  },
+  {
+    "fold": 1,
+    "training_materials": [
+      "S-006_1",
+      "DZ-139_1",
+      "DZ-484_3",
+      "S-406_3",
+      "DZ-496_3",
+      "DZ-453_3",
+      "S-030_2",
+      "DZ-414_3",
+      "DZ-498_3",
+      "S-057_1",
+      "DZ-138_1",
+      "S-289_1",
+      "S-290_1"
+    ],
+    "heldout_materials": [
+      "S-012_2",
+      "S-015_2",
+      "S-398_3",
+      "DZ-481_3",
+      "DZ-485_3",
+      "S-301_1"
+    ],
+    "selected": "fixed",
+    "protein_candidates": {
+      "fixed": 8
+    }
+  },
+  {
+    "fold": 2,
+    "training_materials": [
+      "S-006_1",
+      "DZ-139_1",
+      "DZ-484_3",
+      "S-406_3",
+      "DZ-496_3",
+      "DZ-453_3",
+      "S-030_2",
+      "S-012_2",
+      "S-015_2",
+      "S-398_3",
+      "DZ-481_3",
+      "DZ-485_3",
+      "S-301_1"
+    ],
+    "heldout_materials": [
+      "DZ-414_3",
+      "DZ-498_3",
+      "S-057_1",
+      "DZ-138_1",
+      "S-289_1",
+      "S-290_1"
+    ],
+    "selected": "protein_specific_mixture",
+    "protein_candidates": {
+      "fixed": 5,
+      "plate_direct_ridge0.1_weight1": 1,
+      "plate_direct_ridge1_weight1": 1,
+      "help_plate_direct_ridge1_weight1": 1
+    }
+  }
+]

@@ -1,0 +1,110 @@
+{
+  "version": "2.5.3rc1",
+  "profile": "unified-gmf",
+  "mode": "normalization-only",
+  "requested_mode": "normalization-only",
+  "completion_status": "complete",
+  "data": "study supplied",
+  "input_sha256": {
+    "protein": "ba7e337631a10b8e4149d048b73d5efd534e263d89e79aa73ea9e48aa551876e",
+    "metadata": "b91952a7839b6538ca86132afcefa4c576f1bea4e0fbe6b350004f72fe865597",
+    "settings": "c0fe43f3ab0ae243fcc831fcab51606d925b8e8da4053673747ec0e196bfcde0",
+    "HELP": "87fded0f168d025b07f276d17d1ec94c89739cc9481ffa058bda83cd44ece9a2"
+  },
+  "scientific_review": {
+    "adaptive_masked_prediction_gate": "not assessed",
+    "detection_validation": {
+      "requested": "mar",
+      "used": "MAR-only",
+      "validation": "not assessed"
+    }
+  },
+  "unified_gmf": {
+    "disease_labels_in_predictor": false,
+    "protected_covariates_for_veto_only": [
+      "biological_group"
+    ],
+    "technical_columns": [
+      "plate=2",
+      "plate=3",
+      "HELP_median",
+      "HELP_PC1",
+      "HELP_PC2"
+    ],
+    "HELP_available": 8,
+    "HELP_features_eligible": 8,
+    "HELP_in_design": true,
+    "QC_runs": 0,
+    "anchored": true,
+    "repeat_groups": 20,
+    "outside_support_runs": 0,
+    "note": "Absolute HELP response transfer is not independently identified in singletons; Technical calibration uses QC/repeated-sample contrasts; final GMF uses frozen offsets. Not causal proof.",
+    "technical_crossfit_scope": "Original screen diagnostic only; applied anchored offsets are controlled by technical_gate.json",
+    "technical_gate": {
+      "scope": "Internal matched-pair crossfit of prespecified candidates; HELP design is frozen using cohort reference, not independent external calibration. No outcome labels. Final linear coefficients refit on supported training groups; repeat latent is cross-fitted.",
+      "technical_design_columns": 5,
+      "QC": {
+        "passed": false,
+        "selected": "raw",
+        "candidates": {
+          "qc_linear": {
+            "passed": false,
+            "reason": "Insufficient matched validation groups"
+          }
+        },
+        "legacy_QC_policy": "raw",
+        "legacy_QC_crossfit": {},
+        "selection_scope": "New matched-pair gate, or original 2.0 QC crossfit fallback; neither is external validation.",
+        "regularization": {
+          "accepted": false,
+          "ridge": 8.0,
+          "scope": "Conditional on the previously selected QC family. Nested QC injection CV; compares the same valid held-out-to-training pairs. Study offsets unchanged."
+        }
+      },
+      "Study": {
+        "selected": "raw",
+        "candidates": {
+          "qc_only": {
+            "passed": false,
+            "n_groups": 20,
+            "mean_RMSE_ratio": 1.0,
+            "improved_fraction": 0.0,
+            "worst_ratio": 1.0,
+            "max_excess_log2": 0.0
+          },
+          "pooled": {
+            "passed": false,
+            "n_groups": 20,
+            "mean_RMSE_ratio": 1.0815149536007245,
+            "improved_fraction": 0.1,
+            "worst_ratio": 1.4546400455035435,
+            "max_excess_log2": 0.2083069643626113
+          }
+        },
+        "domain_vs_existing": {
+          "passed": false,
+          "reason": "Requires QC and at least nine repeated study samples"
+        },
+        "singleton_rule": "No repeated study sample validation: withhold Study linear correction; mature legacy profile remains available."
+      },
+      "Repeat_latent": {
+        "passed": false,
+        "scope": "Nested raw repeat contrasts; select rank 1/2/4/8 and weight .5/1 on inner samples, outer gate vs raw and the accepted linear policy. Failed support remains baseline; no singleton correction.",
+        "reason": "Requires >=9 repeated cross-plate biological samples and >=40 proteins"
+      },
+      "technical_offset_RMS": 0.0,
+      "nonzero_proteins": 0
+    },
+    "prediction_fallback": false,
+    "selected_rank": 0,
+    "rank_requested": 0,
+    "variance": "fixed",
+    "repeat_weight": 0.0,
+    "gradient_check": 7.570370701575576e-11,
+    "converged": true,
+    "technical_proteins": 0,
+    "technical_offset_RMS": 0.0,
+    "validation": "quick",
+    "scientific_limitations": "Anchored offsets frozen after internal QC and study gates; repeat-only rank8 correction selected on held-out same-sample contrasts; no singleton latent subtraction. Sequential calibration plus GMF, not fully simultaneous T/GMF optimization. No-anchor screen is conditional on declared covariates, not external evidence. No per-run HELP reliability weighting."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "mode": "joint-imputation",
+  "new_policy": "guarded",
+  "pipelines": {
+    "v20": {
+      "status": "complete",
+      "requested_mode": "joint-imputation",
+      "scientific_release_status": "BLOCKED_MISSING_EVIDENCE"
+    },
+    "implementation": {
+      "status": "complete",
+      "requested_mode": "joint-imputation",
+      "scientific_release_status": "BLOCKED_MISSING_EVIDENCE"
+    }
+  },
+  "external_mask_seeds": 0,
+  "scientific_release_approved": false,
+  "scope": "Same-input actual 2.0 and implementation comparison. Observed normalization metrics descriptive; optional external artificial masks compare raw log2 predictions, not native missing truth. No disease labels used for prediction."
+}

@@ -1,0 +1,2 @@
+stage,proteins,runs,complete_qc,median_qc_cv_pct,median_study_cv_pct,repeat_materials,study_missing,study_missing_pct,coverage_pct,run_median_sd
+filtered,6552,69,5218,8.978379929230972,8.438485066975655,20,39283,11.102914575136797,89.6458211675603,0.13497459633837736

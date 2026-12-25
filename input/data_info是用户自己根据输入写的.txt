@@ -1,0 +1,14 @@
+data_info 是用户自己根据输入写的
+
+input/data_info.json 是「数据在哪、有哪些文件」的唯一来源，由用户根据自己实际输入的数据来填写。
+
+文件字段约定：
+- metadata / protein：必需字段，指向元数据表、蛋白矩阵文件的路径。
+- peptide / helps / helps_sheet：可选字段，指向肽段矩阵、HELP 文件及其 sheet。
+- has_biogrp：是否有真实生物分组（dyf=true，sc=false）。
+- repeat：研究样本是否有跨 plate 的重复测量（dyf=true，sc=false）。
+- 某个数据集暂时没数据或跳过，就填 null，加载时自动跳过。
+
+铁律：
+- 数据集信息只能写在这里，不允许散落到代码或其他文件里。
+- 代码统一通过 data/dataset.py 的 load_info() 读取并校验，别的地方不要再手写路径。

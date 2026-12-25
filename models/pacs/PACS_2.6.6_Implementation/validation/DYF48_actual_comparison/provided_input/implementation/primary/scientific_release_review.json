@@ -1,0 +1,32 @@
+{
+  "scientific_release": "NOT VALIDATED",
+  "independent_technical_gate": null,
+  "adaptive_masked_prediction_gate": "not assessed",
+  "selected_predictor_to_fixed_rmse_ratio": {},
+  "adaptive_to_fixed_rmse_ratio": {},
+  "detection_validation": {
+    "requested": "not used",
+    "used": "not used"
+  },
+  "biological_recovery": "not assessed: independent known biological truth required",
+  "off_target_error": "not assessed: independent known unaffected proteins required",
+  "mixed_perturbation": "not assessed: independent known technical and biological truth required",
+  "note": "No post-hoc model switching using locked evaluation. Research outputs are not approved production measurements; thresholds are predeclared research defaults.",
+  "study_material_repeatability": {
+    "repeated_materials": 20,
+    "triple_or_more": 14,
+    "status": "descriptive same-cohort metrics; see separate crossfit evidence"
+  },
+  "study_transfer": {
+    "attempted": false
+  },
+  "repeat_latent": {
+    "attempted": false
+  },
+  "help_guided_repeat": {
+    "attempted": false
+  },
+  "hybrid_repeat": {
+    "attempted": false
+  }
+}

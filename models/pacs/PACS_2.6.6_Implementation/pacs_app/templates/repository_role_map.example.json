@@ -1,0 +1,5 @@
+{
+  "sample": {"role": "study"},
+  "QC": {"role": "calibration", "material_id": "REPLACE_WITH_CONFIRMED_POOL_ID"},
+  "Internal-QC": {"role": "exclude"}
+}

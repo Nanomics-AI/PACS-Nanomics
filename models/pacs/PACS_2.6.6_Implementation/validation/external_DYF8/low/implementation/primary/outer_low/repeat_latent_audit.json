@@ -1,0 +1,10 @@
+{
+  "attempted": false,
+  "accepted": false,
+  "scope": "Nested held-out material loading training; five disjoint protein folds within target material; same-material observed log2 mean preservation relative to QC T0; internal, not external validation",
+  "min_proteins": 40,
+  "min_crossplate_materials": 9,
+  "anchor_ridge": 0.1,
+  "policy": "Must improve mean cross-plate RMSE vs QC T0 by 1%, vs raw by 1%, improve >=60% materials; worst <=1.10 or max excess <=0.05 log2; within <=1.02 when available; compare accepted Study transfer on matched materials.",
+  "reason": "Fewer than 40 proteins; cross-protein anchor prediction withheld"
+}

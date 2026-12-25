@@ -1,0 +1,5 @@
+run_id,role,material_id,plate,biological_group
+ExampleRun1,study,ExampleMaterial1,Plate1,HC
+ExampleRun2,study,ExampleMaterial2,Plate2,HC
+ExampleRun3,study,ExampleMaterial3,Plate1,S
+ExampleRun4,study,ExampleMaterial4,Plate2,S

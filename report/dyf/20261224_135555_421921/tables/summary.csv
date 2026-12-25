@@ -1,0 +1,4 @@
+stage,proteins,runs,complete_qc,median_qc_cv_pct,study_missing
+filtered,6583,69,5218,8.978379929230972,40819
+pacs_fill/normalized,6583,69,5218,7.199584030792192,40819
+pacs_fill/imputed,6583,69,5218,7.199584030792192,4633

@@ -1,0 +1,11 @@
+{
+  "protein_scale": "log2",
+  "help_scale": "linear",
+  "help_spike_mode": "fixed",
+  "detection_mode": "mar",
+  "seed": 183,
+  "protein_file": "/mnt/data/PACS_Implementation_Release/validation/external_DYF8/sample-block/input/masked_protein.csv",
+  "help_file": "/mnt/data/PACS_Implementation_Release/validation/input_DYF8/help.csv",
+  "metadata_file": "/mnt/data/PACS_Implementation_Release/validation/input_DYF8/metadata.csv",
+  "protein_orientation": "protein-by-run"
+}

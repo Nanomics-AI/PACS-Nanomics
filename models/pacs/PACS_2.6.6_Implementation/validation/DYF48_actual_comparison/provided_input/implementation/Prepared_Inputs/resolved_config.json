@@ -1,0 +1,22 @@
+{
+  "protein": "/mnt/data/PACS_Implementation_Release/validation/DYF48_actual_comparison/provided_input/implementation/Prepared_Inputs/protein.csv",
+  "help-intensity": "/mnt/data/PACS_Implementation_Release/validation/DYF48_actual_comparison/provided_input/implementation/Prepared_Inputs/help-intensity.csv",
+  "metadata": "/mnt/data/PACS_Implementation_Release/validation/DYF48_actual_comparison/provided_input/implementation/Prepared_Inputs/metadata.csv",
+  "feature-covariates": "/mnt/data/PACS_Implementation_Release/validation/DYF48_actual_comparison/provided_input/implementation/Prepared_Inputs/feature-covariates.csv",
+  "modules": "/mnt/data/PACS_Implementation_Release/validation/DYF48_actual_comparison/provided_input/implementation/Prepared_Inputs/modules.csv",
+  "routine_independent_qc_policy": false,
+  "routine_repeat_regularization": false,
+  "routine_qc_plate_guard": false,
+  "routine_adaptive_variance": false,
+  "routine_module_penalty": "auto",
+  "routine_rank_candidates": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "routine_prediction_validation": "anchored",
+  "mode": "normalization-only",
+  "seed": 183,
+  "detection-mode": "mar"
+}

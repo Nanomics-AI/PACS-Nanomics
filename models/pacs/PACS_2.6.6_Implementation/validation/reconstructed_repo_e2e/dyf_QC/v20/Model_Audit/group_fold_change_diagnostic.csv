@@ -1,0 +1,17 @@
+protein_id,model,contrast,log2_fold_change,n_left,n_right,scope
+A0A1B0GTC6,Raw,S - HC,-1.4192160827776412,25,17,descriptive; not true biological recovery
+A0AVI4;A0AVI4-2,Raw,S - HC,-0.3252702156325018,21,17,descriptive; not true biological recovery
+A0FGR8-6,Raw,S - HC,-0.4298668011433886,26,27,descriptive; not true biological recovery
+A0JNW5,Raw,S - HC,0.5318137818805884,16,22,descriptive; not true biological recovery
+A0A0B4J2F0,Raw,S - HC,-0.018722795393541602,27,27,descriptive; not true biological recovery
+A0AVT1,Raw,S - HC,0.04643914183931841,27,27,descriptive; not true biological recovery
+A0FGR8-2,Raw,S - HC,-0.1460795675713733,27,27,descriptive; not true biological recovery
+A1A4S6,Raw,S - HC,-0.20566615336565874,27,27,descriptive; not true biological recovery
+A0A1B0GTC6,PACS,S - HC,-1.35592757330393,25,17,descriptive; not true biological recovery
+A0AVI4;A0AVI4-2,PACS,S - HC,-0.3197465045985446,21,17,descriptive; not true biological recovery
+A0FGR8-6,PACS,S - HC,-0.43736172800664264,26,27,descriptive; not true biological recovery
+A0JNW5,PACS,S - HC,0.5657108483573765,16,22,descriptive; not true biological recovery
+A0A0B4J2F0,PACS,S - HC,-0.00806679979006475,27,27,descriptive; not true biological recovery
+A0AVT1,PACS,S - HC,0.04395742923333579,27,27,descriptive; not true biological recovery
+A0FGR8-2,PACS,S - HC,-0.14515613968832497,27,27,descriptive; not true biological recovery
+A1A4S6,PACS,S - HC,-0.20769529021149502,27,27,descriptive; not true biological recovery

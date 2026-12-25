@@ -1,0 +1,9 @@
+{
+  "protein_scale": "linear",
+  "help_scale": "linear",
+  "help_spike_mode": "fixed",
+  "detection_mode": "mar",
+  "protein_file": "/mnt/data/PACS_Implementation_Release/validation/reconstructed_repo_e2e/prepared/dyf_QC/protein.csv",
+  "help_file": "/mnt/data/PACS_Implementation_Release/validation/reconstructed_repo_e2e/prepared/dyf_QC/help.csv",
+  "metadata_file": "/mnt/data/PACS_Implementation_Release/validation/reconstructed_repo_e2e/prepared/dyf_QC/metadata.csv"
+}

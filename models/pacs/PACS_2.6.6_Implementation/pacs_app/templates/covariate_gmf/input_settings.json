@@ -1,0 +1,12 @@
+{
+  "protein_file": "protein.csv",
+  "help_file": null,
+  "metadata_file": "metadata.csv",
+  "protein_scale": "linear",
+  "protein_orientation": "protein-by-run",
+  "technical_covariates": ["plate"],
+  "biological_covariates": ["biological_group"],
+  "numeric_covariates": [],
+  "detection_mode": "mar",
+  "seed": 183
+}

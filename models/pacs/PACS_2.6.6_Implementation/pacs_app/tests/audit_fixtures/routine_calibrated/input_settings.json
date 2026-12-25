@@ -1,0 +1,12 @@
+{
+  "protein_scale": "log2",
+  "help_scale": "log2",
+  "help_spike_mode": "variable",
+  "feature_file": "feature_covariates.csv",
+  "modules_file": "modules.csv",
+  "detection_mode": "calibrated",
+  "seed": 12007,
+  "detection_design": "advanced_detection/detection_design.json",
+  "routine_adaptive_variance": true,
+  "routine_module_penalty": 8
+}

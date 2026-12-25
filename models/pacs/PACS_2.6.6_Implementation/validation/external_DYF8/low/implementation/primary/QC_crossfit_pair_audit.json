@@ -1,0 +1,19 @@
+{
+  "scope": "Same QC selection folds, both members of each pair held out; not external validation. Calibration is unchanged.",
+  "selected_family": "HELP + plate",
+  "assessment": {
+    "cross": {
+      "raw_RMSE": 0.5201125636146045,
+      "selected_RMSE": 0.5129907647112109,
+      "ratio": 0.9863071969384867,
+      "matched_cells": 175
+    },
+    "within": {
+      "raw_RMSE": 0.42573649408543796,
+      "selected_RMSE": 0.42429393180594455,
+      "ratio": 0.9966116076504263,
+      "matched_cells": 53
+    }
+  },
+  "passed": false
+}

@@ -1,0 +1,21 @@
+{
+    "dyf": {
+        "metadata": "metadata.xlsx",
+        "protein": "pg_matrix.tsv",
+        "peptide": "pr_matrix.tsv",
+        "helps": "Accurate_Quantification_Report_v4_HELPsTest_filtered.xlsx",
+        "helps_sheet": "Peptide_Long",
+        "has_biogrp": true,
+        "repeat": true
+    },
+    "sc": {
+        "metadata": "metadata.xlsx",
+        "protein": "Plate1-16_QC_report.pg_matrix.tsv",
+        "peptide": "Plate1-16_QC_report.pr_matrix.tsv",
+        "helps": "helps.xlsx",
+        "helps_sheet": null,
+        "has_biogrp": false,
+        "repeat": false
+    },
+    "wj": null
+}

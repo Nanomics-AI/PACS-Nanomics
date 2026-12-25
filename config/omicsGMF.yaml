@@ -1,0 +1,11 @@
+precursors: true
+min_study: 3
+helps: null
+seed: 12007
+rank: 2
+pipelines:
+  omicsGMF:
+    # 使用筛选后的 log2 矩阵。若要额外做中位数归一化，可显式改为 median。
+    normalize: null
+    correct: omicsGMF
+    impute: omicsGMF

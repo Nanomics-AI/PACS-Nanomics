@@ -1,0 +1,11 @@
+{
+  "protein_file": "protein.csv",
+  "help_file": "help.csv",
+  "metadata_file": "metadata.csv",
+  "protein_scale": "linear",
+  "help_scale": "linear",
+  "protein_orientation": "protein-by-run",
+  "help_orientation": "protein-by-run",
+  "help_spike_mode": "fixed",
+  "detection_mode": "mar"
+}

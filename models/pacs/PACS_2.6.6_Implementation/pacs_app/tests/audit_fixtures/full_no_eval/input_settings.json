@@ -1,0 +1,9 @@
+{
+  "protein_scale": "log2",
+  "help_scale": "log2",
+  "help_spike_mode": "variable",
+  "feature_file": "feature_covariates.csv",
+  "modules_file": "modules.csv",
+  "detection_mode": "mar",
+  "seed": 12007
+}

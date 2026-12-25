@@ -1,0 +1,30 @@
+{
+  "pooled_response_candidate_enabled": false,
+  "attempted": true,
+  "accepted": false,
+  "scope": "Nested grouped Study-material CV; internal release gate, not independent external validation",
+  "minimum_materials": 9,
+  "policy": "Study cross-plate RMSE < 0.99 fixed; >=60% materials improved; worst <=1.10 or maximum absolute RMSE increase <=0.05 log2; within-plate <=1.02 when measurable; must also improve raw cross-plate mean ratio by 1%",
+  "n_repeated_materials": 20,
+  "excluded_conflicting_group_ids": [],
+  "unsupported_study_runs": 0,
+  "design_support": "QC-centered HELP reference; Study training-material range and QC plate membership gate; no held-out endogenous values used",
+  "estimated_statistics_bytes": 143360,
+  "outer_score": {
+    "cross_ratio": 1.0321710482054924,
+    "within_ratio": null,
+    "improved_fraction": 0.05,
+    "worst_ratio": 1.3287144124382588,
+    "max_excess_log2": 0.07122347388911204,
+    "n_cross": 20
+  },
+  "outer_vs_raw": {
+    "cross_ratio": 0.9970993532615289,
+    "within_ratio": null,
+    "improved_fraction": 0.5,
+    "worst_ratio": 1.5021369449560125,
+    "max_excess_log2": 0.13984870993308546,
+    "n_cross": 20
+  },
+  "reason": "Material-held-out transfer gate failed; use Fixed T0 for Study"
+}

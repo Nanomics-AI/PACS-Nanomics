@@ -1,0 +1,24 @@
+{
+  "profile": "routine-qc",
+  "analysis_mode": "joint-imputation",
+  "detection_mode": "mar",
+  "runs": 69,
+  "study_runs": 54,
+  "proteins": 8,
+  "HELP_features": 8,
+  "roles": {
+    "study": 54,
+    "calibration": 15
+  },
+  "feature_covariates_supplied": false,
+  "modules_supplied": false,
+  "help_spike_mode": "fixed",
+  "input_sha256": {
+    "protein": "ee3d17a75dbba0b1b2d97ac9142516199ec04d3a817c0381b994731e47828a92",
+    "HELP": "4f52ed8f694feaf3b388d323d9831582401721bdd6bc5e6a7728379f73cbcddc",
+    "metadata": "ec2a92ee1578177d8a126f0c6f16b1666f259e830f8eac64362a1a80fcc3cd8c",
+    "settings": "8b1f92cdd9a9ef6b8bf61bde64b549d869450ffb69032ecc10876c27ac80e094"
+  },
+  "fixture": false,
+  "low_HELP_coverage_runs": 0
+}

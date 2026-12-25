@@ -1,0 +1,83 @@
+{
+  "software_release": "2.6.6rc1",
+  "role": "Implementation RC; research use, not scientific release",
+  "default": "2.0-derived guarded Anchored ModuleGMF; optional pooled candidate not adopted",
+  "unit_tests": {
+    "passed": 109,
+    "failed": 0,
+    "log": "unit_tests_266.log",
+    "initial_errors": "5 mock interface incompatibilities and one missing fixture in trimmed package; corrected and rerun"
+  },
+  "wheel": {
+    "file": "pacs_proteomics-2.6.6rc1-py3-none-any.whl",
+    "sha256": "2e04074aae327d0a729bd9fcce9c0204b9b47fb9888257986fc317bbba1faca1",
+    "python": "3.13.5",
+    "installation": "Linux isolated venv with host dependencies via .pth; not a clean online dependency install; Windows/macOS not tested",
+    "check": "exit 0"
+  },
+  "exit_codes": {
+    "unit_tests": "1",
+    "source_norm": "0",
+    "unit_tests_final": "0",
+    "DYF48_comparison": "0",
+    "DYF8_comparison": "0",
+    "unit_tests_266": "0",
+    "wheel_build": "0",
+    "wheel_install_and_check": "0",
+    "external_low": "0",
+    "external_random": "0",
+    "wheel_DYF8_noanchor": "1",
+    "external_sample-block": "0",
+    "wheel_DYF8_HELP_only": "0",
+    "wheel_DYF8_QC_only": "0",
+    "wheel_normalization-only": "0",
+    "wheel_joint-normalization": "0",
+    "wheel_joint-imputation": "0",
+    "wheel_DYF8_noanchor_covariate": "0",
+    "wheel_pooled_smoke": "0",
+    "strict_scientific_gate": "3",
+    "reconstructed_repo_e2e": "0"
+  },
+  "compatibility_note": "Initial noanchor used unified-specific settings with covariate profile; rejected as expected. Correct covariate template rerun completed. One successful normalization-only run each HELP-only/QC-only/noanchor; not all joint modes tested for every profile.",
+  "dyf8_joint_mode_integrity": {
+    "technical_offsets.csv": {
+      "exact_equal": true,
+      "max_abs_difference": 0.0
+    },
+    "normalized_observed.csv": {
+      "exact_equal": true,
+      "max_abs_difference": 0.0
+    },
+    "latent_scores.csv": {
+      "exact_equal": true,
+      "max_abs_difference": 0.0
+    },
+    "latent_loadings.csv": {
+      "exact_equal": true,
+      "max_abs_difference": 0.0
+    },
+    "study_native_missing": 45,
+    "study_filled": 45,
+    "observed_preserved": true
+  },
+  "same_input_actual_20_comparison": {
+    "DYF8": {
+      "technical_offsets.csv": true,
+      "normalized_observed.csv": true,
+      "study_imputed.csv": true,
+      "latent_scores.csv": true,
+      "latent_loadings.csv": true
+    },
+    "DYF48": {
+      "technical_offsets.csv": true,
+      "normalized_observed.csv": true
+    }
+  },
+  "external_mask_scope": "Actual two adaptive pipelines, same three new MAR artificial masks (one seed each), not native missing truth; see external_DYF8_summary.csv",
+  "pooled_candidate": "DYF48 nested ratio 0.9879937539833504 vs fixed and 0.9999181051937966 vs raw; not accepted; optional CLI tested fixed rank2 DYF8",
+  "data_scope": "DYF8 and quantized DYF48 actual subsets; 8 HELP targets. Original precision full DYF/Suchuang prior component regressions, not complete Python pipeline. Repository wrapper new command not tested on full raw cohorts.",
+  "scientific_release": {
+    "approved": false,
+    "reason": "Study normalization not consistently better than 2.0; full-cohort actual Python and independent biological/technical ground truth not established; singleton matrix effect and fully coupled Joint MNAR not solved."
+  }
+}

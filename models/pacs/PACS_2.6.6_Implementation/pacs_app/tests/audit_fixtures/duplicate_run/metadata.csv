@@ -1,0 +1,9 @@
+run_id,role,material_id,plate,biological_group
+001,study,001,01,NA
+001,study,002,01,001
+NA,study,NA,01,002
+004,qc,001POOL,01,
+005,qc,001POOL,01,
+006,qc,001POOL,01,
+007,qc,001POOL,01,
+008,qc,001POOL,01,

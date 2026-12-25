@@ -1,0 +1,19 @@
+{
+  "selected": "HELP + plate",
+  "base": "HELP + plate",
+  "converged": null,
+  "gmf_executed": false,
+  "technical_update": {
+    "attempted": false,
+    "accepted": false,
+    "reason": "Not requested"
+  },
+  "scope": "QC calibration and nested repeated-Study-material transfer when supported; external validation required",
+  "variance_research": null,
+  "module_penalty": null,
+  "adaptive_variance": null,
+  "detection": {
+    "requested": "not used",
+    "used": "not used"
+  }
+}

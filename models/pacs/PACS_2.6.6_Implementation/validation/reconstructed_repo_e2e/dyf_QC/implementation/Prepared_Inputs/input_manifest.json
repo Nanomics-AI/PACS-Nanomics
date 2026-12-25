@@ -1,0 +1,24 @@
+{
+  "profile": "routine-qc",
+  "analysis_mode": "normalization-only",
+  "detection_mode": "not used",
+  "runs": 69,
+  "study_runs": 54,
+  "proteins": 8,
+  "HELP_features": 8,
+  "roles": {
+    "study": 54,
+    "calibration": 15
+  },
+  "feature_covariates_supplied": false,
+  "modules_supplied": false,
+  "help_spike_mode": "fixed",
+  "input_sha256": {
+    "protein": "958272927f429c20a44c352a2137cc3d8e0b0094318930d1557cdd7e48f75289",
+    "HELP": "0e9d08f7350d9b08f28012ade8acf0d3814fabedea4f390486d2eec2347c2d38",
+    "metadata": "b0ab4b1cd429caf44ba79252675d6cc093ea14950ff3f9c0fbd99c5f48c120f9",
+    "settings": "f006c8b0831a4387752943aecb1c21de016447ce0e2d050cbb3198aa6e4c7885"
+  },
+  "fixture": false,
+  "low_HELP_coverage_runs": 0
+}

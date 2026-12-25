@@ -1,0 +1,11 @@
+# 仅复现旧版混合实验，不参与默认对比。共享筛选，先使用 PACS 基础归一化，再由 R 拟合板效应并插补。
+precursors: true
+min_study: 3
+helps: p8_7_complete_all
+seed: 12007
+rank: 2
+pipelines:
+  combined:
+    normalize: normalization-only
+    correct: omicsGMF
+    impute: omicsGMF

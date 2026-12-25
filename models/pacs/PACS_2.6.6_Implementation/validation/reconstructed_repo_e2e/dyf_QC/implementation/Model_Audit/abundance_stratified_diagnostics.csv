@@ -1,0 +1,9 @@
+model,stratum,proteins,qc_CV_median_pct,qc_CV_proteins,median_abs_offset_log2,scope
+Raw,Q1 low,2,32.574794550254666,2,0.0,calibration QC (not independent)
+Raw,Q2,2,29.202441365161555,2,0.0,calibration QC (not independent)
+Raw,Q3,2,3.8146439256962656,2,0.0,calibration QC (not independent)
+Raw,Q4 high,2,13.7718938934416,2,0.0,calibration QC (not independent)
+PACS,Q1 low,2,30.882996858986637,2,0.06965619172140869,calibration QC (not independent)
+PACS,Q2,2,22.895060621904307,2,0.16101164169136561,calibration QC (not independent)
+PACS,Q3,2,3.164900776037239,2,0.01251902812418404,calibration QC (not independent)
+PACS,Q4 high,2,8.307663076420836,2,0.06887745975675408,calibration QC (not independent)

@@ -1,0 +1,35 @@
+{
+  "selected": "fixed_transport",
+  "inner_joint_to_fixed_ratio": {
+    "random": 1.0,
+    "low": 1.0,
+    "sample-block": 1.0
+  },
+  "reason": "Inner prediction evidence insufficient for joint refit; retain fixed raw predictor",
+  "threshold": 1.02,
+  "selection_scope": "Inner study holdouts only; not independent native missing truth",
+  "repeat_weight": 0.5,
+  "repeat_inner_ratios": {
+    "0.25": [
+      0.926587011301478,
+      0.9315938254655595,
+      1.0
+    ],
+    "0.5": [
+      0.9122435310823443,
+      0.8993414595207645,
+      1.0
+    ],
+    "0.75": [
+      0.9596219627889598,
+      0.9071074994189778,
+      1.0
+    ],
+    "1.0": [
+      1.0604817980091223,
+      0.9539150484782125,
+      1.0
+    ]
+  },
+  "repeat_policy": "Same-material leave-target-out proxy, selected on required inner masks; no effect on observed normalization or singleton prediction"
+}

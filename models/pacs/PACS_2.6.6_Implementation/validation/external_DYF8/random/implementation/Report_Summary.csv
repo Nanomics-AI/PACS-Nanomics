@@ -1,0 +1,28 @@
+Metric,Value
+Data source,user-provided; provenance unverified
+Analysis mode,joint-imputation
+Requested mode,joint-imputation
+Completion status,complete
+Scientific release,NOT VALIDATED: independent biological ground truth and real-cohort release review required
+Detection mode,MAR-only
+Study runs,54
+All runs,69
+Protein features,8
+HELP features,8
+Study plates,3
+Observed measurements,343
+Original missing,89
+Imputed,89
+Remaining missing,0
+Original missing %,20.60185185185185
+Final missing %,0.0
+QC median CV raw % (Calibration QC (in-sample; not independent)),20.21739883270888
+QC median CV normalized % (Calibration QC (in-sample; not independent)),13.505683851795853
+Independent technical gate,Not assessed
+Selected model,HELP + plate / QC residual MAR-only GMF rank 2
+Missing-value prediction policy,fixed_transport
+Optimizer converged,True
+Scale,log2 intensity; technical offset subtracted
+Mask,"0=observed; 1=imputed; 2=unfilled with imputation enabled; 3=missing, imputation disabled"
+Biological ground truth,Not provided; not assessed
+AI inference,Transductive joint fitting; not validated for frozen independent inference

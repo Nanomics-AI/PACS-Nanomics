@@ -1,0 +1,12 @@
+split,mask,observed,masked,train_observed,empty_train_rows,empty_train_proteins,unsupported_holdouts,disconnected_holdouts
+outer,random,387,44,343,0,0,0,0
+213,random,343,36,307,0,0,0,0
+213,low,343,29,314,0,0,0,0
+outer,low,387,43,344,0,0,0,0
+214,random,344,43,301,0,0,0,0
+214,low,344,26,318,0,0,0,0
+outer,sample-block,387,57,330,0,0,0,0
+215,random,330,33,297,0,0,0,0
+215,low,330,36,294,0,0,0,0
+233,random,387,53,334,0,0,0,0
+233,low,387,41,346,0,0,0,0

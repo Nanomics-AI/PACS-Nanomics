@@ -1,0 +1,5 @@
+method,mean_heldout_sample_RMSE,samples_improved_vs_raw,protein_groups,matched_pair_cells,source_git_blob
+Raw,0.4375287317529747,0,6675,268433,5138dd8099f7a7698de2bc75029d31dda47cda35
+Five-fold target exclusion,0.4216436559964719,20,6675,268433,5138dd8099f7a7698de2bc75029d31dda47cda35
+Exact target exclusion,0.4214035710370709,20,6675,268433,5138dd8099f7a7698de2bc75029d31dda47cda35
+Masked ALS,0.426593469088262,20,6675,268433,5138dd8099f7a7698de2bc75029d31dda47cda35

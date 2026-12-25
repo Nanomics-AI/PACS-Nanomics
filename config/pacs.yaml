@@ -1,0 +1,10 @@
+precursors: true
+min_study: 3
+helps: p8_7_complete_all
+seed: 12007
+pipelines:
+  PACS:
+    # v2.6.6 的模式是累积的，运行最后一个启用的模式，保留各阶段矩阵。
+    normalize: normalization-only
+    correct: joint-normalization
+    impute: joint-imputation

@@ -1,0 +1,1 @@
+Rows = run_ids; columns = protein_ids. Load npz with allow_pickle=False. Masks: 0 observed, 1 imputed, 2 unfilled, 3 disabled. Do not treat imputed values as measured truth. Joint GMF is transductive; fit preprocessing within training splits and validate independent inference. Parquet: False

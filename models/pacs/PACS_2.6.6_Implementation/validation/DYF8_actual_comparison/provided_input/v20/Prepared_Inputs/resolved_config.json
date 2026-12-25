@@ -1,0 +1,12 @@
+{
+  "protein": "/mnt/data/PACS_Implementation_Release/validation/DYF8_actual_comparison/provided_input/v20/Prepared_Inputs/protein.csv",
+  "help-intensity": "/mnt/data/PACS_Implementation_Release/validation/DYF8_actual_comparison/provided_input/v20/Prepared_Inputs/help-intensity.csv",
+  "metadata": "/mnt/data/PACS_Implementation_Release/validation/DYF8_actual_comparison/provided_input/v20/Prepared_Inputs/metadata.csv",
+  "feature-covariates": "/mnt/data/PACS_Implementation_Release/validation/DYF8_actual_comparison/provided_input/v20/Prepared_Inputs/feature-covariates.csv",
+  "modules": "/mnt/data/PACS_Implementation_Release/validation/DYF8_actual_comparison/provided_input/v20/Prepared_Inputs/modules.csv",
+  "routine_adaptive_variance": false,
+  "routine_module_penalty": "auto",
+  "mode": "joint-imputation",
+  "seed": 183,
+  "detection-mode": "mar"
+}

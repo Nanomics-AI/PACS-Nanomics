@@ -1,0 +1,13 @@
+mask,model,winner,module_penalty,converged,observed,masked,train_observed,empty_train_rows,empty_train_proteins,unsupported_holdouts,disconnected_holdouts,finite_predictions,prediction_coverage,rmse
+random,Fixed T0,Frozen rank 2,0.0,True,387,44,343,0,0,0,0,44,1.0,0.5804283459970068
+random,Adaptive Joint,Material-held-out transfer gate failed; use Fixed T0 for Study,0.0,True,387,44,343,0,0,0,0,44,1.0,0.5804283459970068
+random,Selected predictor,fixed_transport,0.0,True,387,44,343,0,0,0,0,44,1.0,0.5804283459970068
+random,HELP-guided repeat predictor,fixed_transport; repeat_weight=0.5,,True,387,44,343,0,0,0,0,44,1.0,0.6202414112366946
+low,Fixed T0,Frozen rank 2,0.0,True,387,43,344,0,0,0,0,43,1.0,0.8536369853564563
+low,Adaptive Joint,Material-held-out transfer gate failed; use Fixed T0 for Study,0.0,True,387,43,344,0,0,0,0,43,1.0,0.8536369853564563
+low,Selected predictor,fixed_transport,0.0,True,387,43,344,0,0,0,0,43,1.0,0.8536369853564563
+low,HELP-guided repeat predictor,fixed_transport; repeat_weight=0.25,,True,387,43,344,0,0,0,0,43,1.0,0.8303496150866433
+sample-block,Fixed T0,Frozen rank 2,0.0,True,387,57,330,0,0,0,0,57,1.0,0.5805214562331764
+sample-block,Adaptive Joint,Material-held-out transfer gate failed; use Fixed T0 for Study,0.0,True,387,57,330,0,0,0,0,57,1.0,0.5805214562331764
+sample-block,Selected predictor,fixed_transport,0.0,True,387,57,330,0,0,0,0,57,1.0,0.5805214562331764
+sample-block,HELP-guided repeat predictor,fixed_transport; repeat_weight=0.5,,True,387,57,330,0,0,0,0,57,1.0,0.5805214562331764

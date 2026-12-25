@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED_MISSING_EVIDENCE",
+  "failed_gates": [],
+  "missing_evidence": [
+    "Independent technical improvement gate",
+    "Independent biological recovery / off-target / mixed perturbation evidence reviewed by study owner",
+    "External real-cohort and scale validation; frozen-reference transfer review",
+    "Human scientific release authorization"
+  ],
+  "approved": false,
+  "note": "Research output only; no automated release or clinical approval. No switching using locked evaluation data."
+}

@@ -1,0 +1,8 @@
+按照 omicsGMF 的模拟插补设计
+
+本目录（metrics/imputation/）存放「插补」相关的指标或模块，设计上要跟 omicsGMF 的模拟插补保持一致。
+
+要点：
+- omicsGMF 的插补是基于矩阵分解（generalized multiplicative factorization，广义乘性分解）对缺失值做预测补全。
+- 插补指标/模块应该复刻 omicsGMF 的插补思路，评估补全质量（比如补全后的 QC CV、缺失位置的合理性等）。
+- 本目录是 metrics 的一部分，专注「插补」这一件事，不掺和筛选/归一化/校正。

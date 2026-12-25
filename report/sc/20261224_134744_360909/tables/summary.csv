@@ -1,0 +1,5 @@
+stage,proteins,runs,complete_qc,median_qc_cv_pct,study_missing
+filtered,5274,48,4525,14.661772461506033,62421
+combined/normalized,5274,48,4525,3.960619232420751,62421
+combined/corrected,5274,48,4525,27.14715213694512,62421
+combined/imputed,5274,48,4525,27.14715213694512,12555

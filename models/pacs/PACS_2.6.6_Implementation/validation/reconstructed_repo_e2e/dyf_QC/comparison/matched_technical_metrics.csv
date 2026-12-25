@@ -1,0 +1,28 @@
+scope,metric,model,value,n,matched_pairs
+QC,same_sample_pair_RMSE_all,Raw,0.5037476209539131,1,798.0
+QC,same_sample_pair_RMSE_cross,Raw,0.5131933157981062,1,570.0
+QC,same_sample_pair_RMSE_within,Raw,0.47931970667698287,1,228.0
+QC,within_sample_centered_RMS,Raw,0.3490726908733002,117,
+QC,same_sample_pair_RMSE_all,PACS 2.0,0.4233143779346571,1,798.0
+QC,same_sample_pair_RMSE_cross,PACS 2.0,0.40900946200556954,1,570.0
+QC,same_sample_pair_RMSE_within,PACS 2.0,0.4571223785339177,1,228.0
+QC,within_sample_centered_RMS,PACS 2.0,0.29415408207753324,117,
+QC,same_sample_pair_RMSE_all,Implementation,0.4233143779346571,1,798.0
+QC,same_sample_pair_RMSE_cross,Implementation,0.40900946200556954,1,570.0
+QC,same_sample_pair_RMSE_within,Implementation,0.4571223785339177,1,228.0
+QC,within_sample_centered_RMS,Implementation,0.29415408207753324,117,
+QC,technical_PCA_centered_energy_in_raw_PC1_2,Raw,0.6593369550531754,8,
+QC,technical_PCA_centered_energy_in_raw_PC1_2,PACS 2.0,0.7333336463850584,8,
+QC,technical_PCA_centered_energy_in_raw_PC1_2,Implementation,0.7333336463850584,8,
+Study,same_sample_pair_RMSE_all,Raw,0.6023808673639928,20,317.0
+Study,same_sample_pair_RMSE_cross,Raw,0.6023808673639928,20,317.0
+Study,within_sample_centered_RMS,Raw,0.35309864277829206,373,
+Study,same_sample_pair_RMSE_all,PACS 2.0,0.604706616958451,20,317.0
+Study,same_sample_pair_RMSE_cross,PACS 2.0,0.604706616958451,20,317.0
+Study,within_sample_centered_RMS,PACS 2.0,0.3514822966789723,373,
+Study,same_sample_pair_RMSE_all,Implementation,0.604706616958451,20,317.0
+Study,same_sample_pair_RMSE_cross,Implementation,0.604706616958451,20,317.0
+Study,within_sample_centered_RMS,Implementation,0.3514822966789723,373,
+Study,technical_PCA_centered_energy_in_raw_PC1_2,Raw,0.9816176316422606,5,
+Study,technical_PCA_centered_energy_in_raw_PC1_2,PACS 2.0,0.9777932995562983,5,
+Study,technical_PCA_centered_energy_in_raw_PC1_2,Implementation,0.9777932995562983,5,

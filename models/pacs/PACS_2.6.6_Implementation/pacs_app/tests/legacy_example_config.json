@@ -1,0 +1,53 @@
+{
+  "protein": "fixtures/synthetic_protein.csv",
+  "help-intensity": "fixtures/synthetic_HELP.csv",
+  "metadata": "fixtures/synthetic_metadata.csv",
+  "feature-covariates": "fixtures/synthetic_feature_covariates.csv",
+  "modules": "fixtures/synthetic_modules.csv",
+  "source-ref": "fixtures/synthetic_source_ref.csv",
+  "source-missing": "fixtures/synthetic_source_missing.csv",
+  "target-ref": "fixtures/synthetic_target_ref.csv",
+  "target-missing": "fixtures/synthetic_target_missing.csv",
+  "validation-ref": "fixtures/synthetic_validation_ref.csv",
+  "validation-missing": "fixtures/synthetic_validation_missing.csv",
+  "adapt-donors": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "validation-donors": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "gate-donors": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "variance-donors": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "seed": 12007,
+  "mode": "joint-imputation"
+}

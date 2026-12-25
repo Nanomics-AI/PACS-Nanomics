@@ -1,0 +1,6 @@
+# 仅供接口验收，使用筛选后前 100 个蛋白。正式比较请用 paper.yaml。
+protein_limit: 100
+seed: 100
+mistot: 0.10
+mnar: [0, 0.50, 1]
+repeats: 1

@@ -1,0 +1,11 @@
+{
+  "profile": "covariate-gmf",
+  "input_sha256": {
+    "protein": "ba7e337631a10b8e4149d048b73d5efd534e263d89e79aa73ea9e48aa551876e",
+    "metadata": "b91952a7839b6538ca86132afcefa4c576f1bea4e0fbe6b350004f72fe865597",
+    "settings": "7c0a5d69d03c6c9bc4d99ea73846b07e8a988b714bcc51e53d624d1a3924ee6c"
+  },
+  "runs": 54,
+  "proteins": 8,
+  "HELP_features": 0
+}

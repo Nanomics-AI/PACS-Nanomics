@@ -1,0 +1,134 @@
+{
+  "software_version": "2.6.6rc1",
+  "version": "PACS 2.0 Repeat-Anchored RC",
+  "profile": "routine-qc",
+  "mode": "normalization-only",
+  "requested_mode": "normalization-only",
+  "completion_status": "complete",
+  "gmf_error": null,
+  "detection_mode": "not used",
+  "data": "user-provided; provenance unverified",
+  "status": "research use; no clinical validation",
+  "scientific_release_status": "NOT VALIDATED: independent biological ground truth and real-cohort release review required",
+  "scientific_review": {
+    "scientific_release": "NOT VALIDATED",
+    "independent_technical_gate": null,
+    "adaptive_masked_prediction_gate": "not assessed",
+    "selected_predictor_to_fixed_rmse_ratio": {},
+    "adaptive_to_fixed_rmse_ratio": {},
+    "detection_validation": {
+      "requested": "not used",
+      "used": "not used"
+    },
+    "biological_recovery": "not assessed: independent known biological truth required",
+    "off_target_error": "not assessed: independent known unaffected proteins required",
+    "mixed_perturbation": "not assessed: independent known technical and biological truth required",
+    "note": "No post-hoc model switching using locked evaluation. Research outputs are not approved production measurements; thresholds are predeclared research defaults.",
+    "study_material_repeatability": {
+      "repeated_materials": 20,
+      "triple_or_more": 14,
+      "status": "descriptive same-cohort metrics; see separate crossfit evidence"
+    },
+    "study_transfer": {
+      "attempted": false
+    },
+    "repeat_latent": {
+      "attempted": false
+    },
+    "help_guided_repeat": {
+      "attempted": false
+    },
+    "hybrid_repeat": {
+      "attempted": false
+    }
+  },
+  "primary_audit": {
+    "selected": "HELP + plate",
+    "base": "HELP + plate",
+    "converged": null,
+    "gmf_executed": false,
+    "technical_update": {
+      "attempted": false,
+      "accepted": false,
+      "reason": "Not requested"
+    },
+    "qc_plate_guard": {
+      "attempted": false,
+      "accepted": false,
+      "reason": "opt-in not requested"
+    },
+    "qc_crossfit_pair_audit": {
+      "scope": "Same QC selection folds, both members of each pair held out; not external validation. Calibration is unchanged.",
+      "selected_family": "HELP + plate",
+      "assessment": {
+        "cross": {
+          "raw_RMSE": 0.5201125636146046,
+          "selected_RMSE": 0.5129907647112109,
+          "ratio": 0.9863071969384865,
+          "matched_cells": 175
+        },
+        "within": {
+          "raw_RMSE": 0.4257364940854379,
+          "selected_RMSE": 0.4242939318059444,
+          "ratio": 0.9966116076504261,
+          "matched_cells": 53
+        }
+      },
+      "passed": false
+    },
+    "scope": "QC calibration and nested repeated-Study-material transfer when supported; external validation required",
+    "variance_research": null,
+    "module_penalty": null,
+    "adaptive_variance": null,
+    "detection": {
+      "requested": "not used",
+      "used": "not used"
+    }
+  },
+  "integrity": {
+    "observed_preserved": true,
+    "missing_mask_preserved": true,
+    "finite_offsets": true,
+    "study_runs": 54,
+    "features": 8,
+    "native_missing": 45,
+    "unfilled_native": 45,
+    "imputation_exported": false
+  },
+  "independent_technical_gate": null,
+  "warnings": [
+    "Routine repeated-QC calibration; optional repeated-study transfer evaluated by nested material folds; no external validation.",
+    "QC cross-fit selects a candidate using held-out runs from the same materials, not held-out donors.",
+    "Out-of-support rows receive zero correction; zero correction does not certify measurement accuracy.",
+    "Known biological recovery, off-target error and mixed perturbation not assessed on this customer dataset.",
+    "Fully held-out QC-pair validation did not establish independent improvement of the selected fixed calibration family; inspect QC_crossfit_pair_audit.json. Existing calibration retained; this is not scientific release evidence."
+  ],
+  "study_support_flags": {
+    "correction_withheld": 11
+  },
+  "seed": 183,
+  "reporting": {
+    "workbook": "PACS_Protein_Quantification.xlsx",
+    "html": "PACS_Analysis_Report.html",
+    "pdf": "PACS_Analysis_Report.pdf",
+    "observed": 387,
+    "imputed": 0,
+    "remaining_missing": 45,
+    "parquet_exported": false,
+    "excel_skipped_sheets": [],
+    "warnings": [
+      "Routine repeated-QC calibration; optional repeated-study transfer evaluated by nested material folds; no external validation.",
+      "QC cross-fit selects a candidate using held-out runs from the same materials, not held-out donors.",
+      "Out-of-support rows receive zero correction; zero correction does not certify measurement accuracy.",
+      "Known biological recovery, off-target error and mixed perturbation not assessed on this customer dataset.",
+      "Fully held-out QC-pair validation did not establish independent improvement of the selected fixed calibration family; inspect QC_crossfit_pair_audit.json. Existing calibration retained; this is not scientific release evidence.",
+      "Parquet unavailable; portable NPZ and CSV exported instead."
+    ]
+  },
+  "input_sha256": {
+    "protein": "79e753e2c314a3421fd95f0268900e125778d49a0d2a955cb72976b5ccf4a24d",
+    "HELP": "4f52ed8f694feaf3b388d323d9831582401721bdd6bc5e6a7728379f73cbcddc",
+    "metadata": "ec2a92ee1578177d8a126f0c6f16b1666f259e830f8eac64362a1a80fcc3cd8c",
+    "settings": "74182f83fb47cb127a7caccebf3a3d33b6832eef557e8228bbf61ea9770cdb96"
+  }
+}

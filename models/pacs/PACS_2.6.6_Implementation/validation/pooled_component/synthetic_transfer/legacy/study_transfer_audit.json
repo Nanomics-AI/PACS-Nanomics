@@ -1,0 +1,38 @@
+{
+  "pooled_response_candidate_enabled": false,
+  "attempted": true,
+  "accepted": true,
+  "scope": "Nested grouped Study-material CV; internal release gate, not independent external validation",
+  "minimum_materials": 9,
+  "policy": "Study cross-plate RMSE < 0.99 fixed; >=60% materials improved; worst <=1.10 or maximum absolute RMSE increase <=0.05 log2; within-plate <=1.02 when measurable; must also improve raw cross-plate mean ratio by 1%",
+  "n_repeated_materials": 14,
+  "excluded_conflicting_group_ids": [],
+  "unsupported_study_runs": 0,
+  "design_support": "QC-centered HELP reference; Study training-material range and QC plate membership gate; no held-out endogenous values used",
+  "estimated_statistics_bytes": 752640,
+  "outer_score": {
+    "cross_ratio": 0.25582797777957356,
+    "within_ratio": null,
+    "improved_fraction": 0.9285714285714286,
+    "worst_ratio": 1.2118412576828603,
+    "max_excess_log2": 0.028230938777389136,
+    "n_cross": 14
+  },
+  "outer_vs_raw": {
+    "cross_ratio": 0.1601043084620141,
+    "within_ratio": null,
+    "improved_fraction": 1.0,
+    "worst_ratio": 0.4593262027138707,
+    "max_excess_log2": -0.1900967141940206,
+    "n_cross": 14
+  },
+  "selected": "protein_specific_mixture",
+  "protein_candidates": {
+    "fixed": 20,
+    "help_plate_ridge0.1_weight1": 19,
+    "help_plate_direct_ridge0.1_weight1": 21
+  },
+  "n_proteins_with_training_support": 40,
+  "study_increment_rms_log2": 0.41787397691222405,
+  "reason": "Material-held-out gate passed; refit on all repeated Study materials. Same-cohort final outputs are not held-out evidence."
+}

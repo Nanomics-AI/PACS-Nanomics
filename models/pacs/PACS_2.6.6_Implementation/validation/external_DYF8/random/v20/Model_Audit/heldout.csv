@@ -1,0 +1,7 @@
+mask,model,winner,module_penalty,converged,observed,masked,train_observed,empty_train_rows,empty_train_proteins,unsupported_holdouts,disconnected_holdouts,finite_predictions,prediction_coverage,rmse
+random,Fixed T0,Frozen rank 1,0.0,True,343,38,305,0,0,0,0,38,1.0,0.47485597238009686
+random,Adaptive Joint,Material-held-out transfer gate failed; use Fixed T0 for Study,0.0,True,343,38,305,0,0,0,0,38,1.0,0.47485597238009686
+random,Selected predictor,fixed_transport,0.0,True,343,38,305,0,0,0,0,38,1.0,0.47485597238009686
+low,Fixed T0,Frozen rank 1,0.0,True,343,39,304,0,0,0,0,39,1.0,0.9290062617944098
+low,Adaptive Joint,Material-held-out transfer gate failed; use Fixed T0 for Study,0.0,True,343,39,304,0,0,0,0,39,1.0,0.9290062617944098
+low,Selected predictor,fixed_transport,0.0,True,343,39,304,0,0,0,0,39,1.0,0.9290062617944098

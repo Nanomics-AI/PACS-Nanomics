@@ -1,0 +1,4 @@
+mask,model,winner,module_penalty,converged,observed,masked,train_observed,empty_train_rows,empty_train_proteins,unsupported_holdouts,disconnected_holdouts,finite_predictions,prediction_coverage,rmse
+random,Selected predictor,fixed_transport,0.0,True,314525,37834,276691,0,0,0,0,37834,1.0,0.4627872885
+low,Selected predictor,fixed_transport,0.0,True,314525,33329,281196,0,0,0,0,33329,1.0,0.559023404
+sample-block,Selected predictor,fixed_transport,0.0,True,314525,37766,276759,0,0,0,0,37766,1.0,0.5819879948

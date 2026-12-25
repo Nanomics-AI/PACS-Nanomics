@@ -1,0 +1,9 @@
+data,pooled,accepted,selected,outer_vs_fixed,outer_vs_raw,reason,qc_unchanged,truth_rmse,technical_rmse,off_target
+input_DYF8,False,False,,1.0,1.0394520281902049,Material-held-out transfer gate failed; use Fixed T0 for Study,True,,,
+input_DYF8,True,False,,1.0,1.0394520281902049,Material-held-out transfer gate failed; use Fixed T0 for Study,True,,,
+input_DYF48_quantized,False,False,,1.0,1.0129589594703383,Material-held-out transfer gate failed; use Fixed T0 for Study,True,,,
+input_DYF48_quantized,True,False,,0.9879937539833504,0.9999181051937966,Material-held-out transfer gate failed; use Fixed T0 for Study,True,,,
+synthetic_transfer,False,True,protein_specific_mixture,0.25582797777957356,0.1601043084620141,Material-held-out gate passed; refit on all repeated Study materials. Same-cohort final outputs are not held-out evidence.,True,0.0874278039971916,0.0706634726589994,0.01643398823160801
+synthetic_transfer,True,True,protein_specific_mixture,0.25582797777957356,0.1601043084620141,Material-held-out gate passed; refit on all repeated Study materials. Same-cohort final outputs are not held-out evidence.,True,0.0874278039971916,0.0706634726589994,0.01643398823160801
+synthetic_null,False,False,,1.0,1.0575795201738831,Material-held-out transfer gate failed; use Fixed T0 for Study,True,0.05708784655712106,0.015803563749486365,0.01643398823160801
+synthetic_null,True,False,,1.0,1.0575795201738831,Material-held-out transfer gate failed; use Fixed T0 for Study,True,0.05708784655712106,0.015803563749486365,0.01643398823160801

@@ -1,0 +1,71 @@
+{
+  "scope": "Internal matched-pair crossfit of prespecified candidates; HELP design is frozen using cohort reference, not independent external calibration. No outcome labels. Final linear coefficients refit on supported training groups; repeat latent is cross-fitted.",
+  "technical_design_columns": 2,
+  "QC": {
+    "passed": true,
+    "selected": "qc_linear",
+    "candidates": {
+      "qc_linear": {
+        "passed": true,
+        "n_groups": 3,
+        "mean_RMSE_ratio": 0.9745808062945978,
+        "improved_fraction": 0.6666666666666666,
+        "worst_ratio": 1.0,
+        "max_excess_log2": 0.0
+      }
+    },
+    "legacy_QC_policy": "raw",
+    "legacy_QC_crossfit": {},
+    "selection_scope": "New matched-pair gate, or original 2.0 QC crossfit fallback; neither is external validation.",
+    "regularization": {
+      "accepted": false,
+      "ridge": 8.0,
+      "scope": "Conditional on the previously selected QC family. Nested QC injection CV; compares the same valid held-out-to-training pairs. Study offsets unchanged."
+    }
+  },
+  "Study": {
+    "selected": "raw",
+    "candidates": {
+      "qc_only": {
+        "passed": false,
+        "n_groups": 20,
+        "mean_RMSE_ratio": 0.969735127181092,
+        "improved_fraction": 0.75,
+        "worst_ratio": 1.1871473686186529,
+        "max_excess_log2": 0.051128209246800504
+      },
+      "pooled": {
+        "passed": false,
+        "n_groups": 20,
+        "mean_RMSE_ratio": 0.9903265990501012,
+        "improved_fraction": 0.7,
+        "worst_ratio": 1.502057172504063,
+        "max_excess_log2": 0.1371608073312034
+      },
+      "domain_adapted": {
+        "passed": false,
+        "n_groups": 20,
+        "mean_RMSE_ratio": 1.041477846075442,
+        "improved_fraction": 0.1,
+        "worst_ratio": 1.4983268833106465,
+        "max_excess_log2": 0.13614170133019565
+      }
+    },
+    "domain_vs_existing": {
+      "passed": false,
+      "n_groups": 20,
+      "mean_RMSE_ratio": 1.041477846075442,
+      "improved_fraction": 0.1,
+      "worst_ratio": 1.4983268833106465,
+      "max_excess_log2": 0.13614170133019565
+    },
+    "singleton_rule": "No repeated study sample validation: withhold Study linear correction; mature legacy profile remains available."
+  },
+  "Repeat_latent": {
+    "passed": false,
+    "scope": "Nested raw repeat contrasts; select rank 1/2/4/8 and weight .5/1 on inner samples, outer gate vs raw and the accepted linear policy. Failed support remains baseline; no singleton correction.",
+    "reason": "Requires >=9 repeated cross-plate biological samples and >=40 proteins"
+  },
+  "technical_offset_RMS": 0.031162118862983677,
+  "nonzero_proteins": 2
+}

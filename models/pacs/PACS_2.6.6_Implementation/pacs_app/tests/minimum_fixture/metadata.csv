@@ -1,0 +1,7 @@
+run_id,role,material_id,plate
+S1,study,S1,P1
+Q0,qc,pool,P1
+Q1,qc,pool,P1
+Q2,qc,pool,P1
+Q3,qc,pool,P1
+Q4,qc,pool,P1

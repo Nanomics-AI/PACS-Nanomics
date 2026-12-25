@@ -1,0 +1,25 @@
+protein_id,model,contrast,log2_fold_change,n_left,n_right,scope
+A0A1B0GTC6,Raw,S - HC,-1.2971958224910285,23,13,descriptive; not true biological recovery
+A0AVI4;A0AVI4-2,Raw,S - HC,-0.2161184305816306,18,15,descriptive; not true biological recovery
+A0FGR8-6,Raw,S - HC,-0.39705609973192324,21,25,descriptive; not true biological recovery
+A0JNW5,Raw,S - HC,0.6723045284921003,13,20,descriptive; not true biological recovery
+A0A0B4J2F0,Raw,S - HC,-0.0560311837480203,27,24,descriptive; not true biological recovery
+A0AVT1,Raw,S - HC,0.07916664261650297,22,24,descriptive; not true biological recovery
+A0FGR8-2,Raw,S - HC,-0.14336709051160312,25,26,descriptive; not true biological recovery
+A1A4S6,Raw,S - HC,-0.22021061997002,25,22,descriptive; not true biological recovery
+A0A1B0GTC6,Fixed T0,S - HC,-1.2496364317606385,23,13,descriptive; not true biological recovery
+A0AVI4;A0AVI4-2,Fixed T0,S - HC,-0.19596395576843229,18,15,descriptive; not true biological recovery
+A0FGR8-6,Fixed T0,S - HC,-0.4108330429745184,21,25,descriptive; not true biological recovery
+A0JNW5,Fixed T0,S - HC,0.6947274690870664,13,20,descriptive; not true biological recovery
+A0A0B4J2F0,Fixed T0,S - HC,-0.039979450305716924,27,24,descriptive; not true biological recovery
+A0AVT1,Fixed T0,S - HC,0.07567115905413324,22,24,descriptive; not true biological recovery
+A0FGR8-2,Fixed T0,S - HC,-0.14354342869659575,25,26,descriptive; not true biological recovery
+A1A4S6,Fixed T0,S - HC,-0.2237446130888312,25,22,descriptive; not true biological recovery
+A0A1B0GTC6,PACS,S - HC,-1.2496364317606385,23,13,descriptive; not true biological recovery
+A0AVI4;A0AVI4-2,PACS,S - HC,-0.19596395576843229,18,15,descriptive; not true biological recovery
+A0FGR8-6,PACS,S - HC,-0.4108330429745184,21,25,descriptive; not true biological recovery
+A0JNW5,PACS,S - HC,0.6947274690870664,13,20,descriptive; not true biological recovery
+A0A0B4J2F0,PACS,S - HC,-0.039979450305716924,27,24,descriptive; not true biological recovery
+A0AVT1,PACS,S - HC,0.07567115905413324,22,24,descriptive; not true biological recovery
+A0FGR8-2,PACS,S - HC,-0.14354342869659575,25,26,descriptive; not true biological recovery
+A1A4S6,PACS,S - HC,-0.2237446130888312,25,22,descriptive; not true biological recovery

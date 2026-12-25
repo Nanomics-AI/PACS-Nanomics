@@ -1,0 +1,10 @@
+{
+  "protein_scale": "linear",
+  "help_scale": "linear",
+  "help_spike_mode": "fixed",
+  "detection_mode": "mar",
+  "seed": 183,
+  "routine_rank_candidates": [
+    2
+  ]
+}

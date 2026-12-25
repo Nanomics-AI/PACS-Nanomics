@@ -1,0 +1,18 @@
+该文件夹是数据前处理模块
+
+本目录（data/）是数据前处理模块，负责把「原始输入表」处理成「算法可用的标准形态」。
+
+职责（一条主线）：
+1. dataset.py  —— 唯一的加载与校验入口：load_info() 读 data_info.json，校验字段、预检文件、剔除 null 数据集。
+2. read_file.py —— 读原始表：read_metadata()（校验必要列、生成 role/material_id/biological_group）、read_protein()（转 log2）。
+3. files.py     —— 通用工具：read_matrix（统一不设索引）、require、save、resolve_file。
+4. prepare.py   —— 预处理主函数：读表 → 校验 → 前体筛选 → HELP → 出产物，返回 (pgT, meta, help_log, features)。
+5. features.py  —— 提取特征：make_feature_from_peptide（肽段理化特征按蛋白组取中位数）、make_feature_from_sample（样本设计矩阵）。
+6. help.py      —— HELP 筛选算法：processing_helps（读文件）+ filter_helps（纯算法）两层。
+7. help_methods.py —— HELP 的筛选/完整性/优选配置，用 dataclass 定义，resolve_method() 解析方法名。
+8. help_plot.py —— HELP 诊断图：plot_help_matrix、export_diagnostics 等。
+9. verify.py    —— 阶段间校验：verify() 检查轴顺序、有效值、缺失位置不变。
+
+约定：
+- 预处理阶段内部蛋白矩阵用 protein × sample（行=蛋白，列=进样 sample_id）。
+- prepare 的返回值 pgT 是 sample × protein（进样为行），这是进入算法阶段的标准形状。

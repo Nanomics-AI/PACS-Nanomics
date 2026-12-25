@@ -1,0 +1,33 @@
+{
+  "study": 54,
+  "qc": 15,
+  "proteins": 240,
+  "observed": 4723,
+  "missing_pct": 63.557098765432094,
+  "old_failure_seeds": 78,
+  "seeds_tested": 100,
+  "old": {
+    "observed": 4723,
+    "masked": 1037,
+    "train_observed": 3686,
+    "empty_train_rows": 0,
+    "empty_train_proteins": 11,
+    "unsupported_holdouts": 2,
+    "disconnected_holdouts": 2,
+    "finite_predictions": 1035,
+    "prediction_coverage": 0.9980713596914176,
+    "rmse": null
+  },
+  "fixed": {
+    "observed": 4723,
+    "masked": 1012,
+    "train_observed": 3711,
+    "empty_train_rows": 0,
+    "empty_train_proteins": 10,
+    "unsupported_holdouts": 0,
+    "disconnected_holdouts": 0,
+    "finite_predictions": 1012,
+    "prediction_coverage": 1.0,
+    "rmse": 0.610217295301014
+  }
+}
