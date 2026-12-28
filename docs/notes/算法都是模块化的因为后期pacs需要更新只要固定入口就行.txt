@@ -1,0 +1,22 @@
+算法都是模块化的，因为后期 pacs 需要更新，只要固定入口就行
+
+本目录（models/）下每个算法一个独立目录，模块化封装，只对外暴露一个固定入口。
+
+核心原因：
+- 后期 PACS 会频繁更新（版本升到 2.6.6 等），如果算法实现散在主流程里，升级一次就要改一堆代码。
+- 只要每个算法对外暴露一个固定入口 adapter.run(...)，主流程（stages.py）就只跟这个入口打交道，不关心内部实现。
+
+落地：
+- models/pacs/adapter.py   —— PACS 算法入口，run(y, meta, helps, features, out, seed, impute, *, basic)。
+- models/omicsGMF/adapter.py —— omicsGMF 算法入口，run(y, meta, out, seed, rank, impute, *, correct)。
+- models/stages.py —— 算法编排层，按 config 的 pipelines 依次调用各 adapter，并提供 median_normalize / fill_study 等基础步骤。
+
+两个算法的关系：
+- PACS 是基于 omicsGMF 的模型：两者都包含归一化、校正、插补。
+- PACS 多一步：在 QC 样本上训练「HELP 差异 与 蛋白丰度差异 之间的关系」，再把这个关系迁移到 study 样本上做校正。（当前v2.6.6）
+- 因此两者会持续对比，重点衡量 PACS 多出的「QC→study 迁移」这一环（study CV 也一起作为校正指标）。
+
+铁律：
+- 换算法 = 换目录，不改主流程。
+- 升级 PACS 只改 models/pacs/ 内部，入口签名（run 的参数）不动。
+- 改函数签名前先 grep 所有调用点，保证签名和调用一致。

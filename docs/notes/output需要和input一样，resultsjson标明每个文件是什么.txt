@@ -1,0 +1,12 @@
+output 需要和 input 一样，results.json 标明每个文件是什么
+
+本目录（output/）是输出模块，存放每个数据集每次运行产出的结果。
+
+要求：
+1. 输出结构和 input 一样清晰、一样可追溯：每个数据集一个子目录（如 output/dyf/、output/sc/），再按运行批次/阶段分目录。
+2. 每次运行产出一个 results.json，用它「标明每个文件是什么」——即记录每个产出文件（protein.csv、normalized_observed.csv、study_imputed.csv、指标、图等）的路径和含义。
+3. 下游的 metrics/ 和 report/ 都只读 output 里的结果，不重新算一遍。
+
+原则：
+- 输出是「结果仓库」，靠 results.json 做索引，任何文件都能追溯到它是什么、从哪来。
+- 和 input 一样，结果文件只在这里，不散落别处。

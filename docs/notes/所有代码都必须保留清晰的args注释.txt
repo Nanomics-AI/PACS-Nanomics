@@ -1,0 +1,35 @@
+所有代码都必须保留清晰的 args 注释
+
+要求：每一个函数 / 方法，其参数（args）都必须有清晰的中文注释，说明每个参数代表什么、类型大致是什么、取值范围或约束是什么。
+
+原因：
+- 本项目是算法框架，函数签名多、参数多（y、meta、helps、features、seed、impute、rank、correct、basic 等），不写清楚别人根本看不懂。
+- 后期要交给 Codex 或协作者维护，参数含义不清会直接导致改错。
+
+注释规范（务必遵守）：
+1. 用中文写 docstring，按「Args / 参数 → Returns / 返回」的结构写。
+2. 每个参数单独一行说明，不要一句话带过多个参数。
+3. 说明要具体，不要写废话。例如：
+   - impute：True 时同时返回研究样本插补预测，False 时为 None。
+   - meta：以 sample_id 为索引的元数据，需含 role/material_id/plate/biological_group。
+   - correct：是否做技术校正。
+4. 代码注释和 docstring 统一中文，但标识符、API 名、类名保持英文。
+
+示例：
+
+    def run(y, meta, helps, features, out, seed, impute, *, basic=False):
+        """PACS 算法固定入口。
+
+        Args:
+            y:        sample × protein 的 log2 丰度矩阵。
+            meta:     sample_id 为索引的元数据（需 role/material_id/plate/biological_group）。
+            helps:    HELP 矩阵（sample 为列）。
+            features: 蛋白协变量（可为 None）。
+            out:      输出目录。
+            seed:     随机种子。
+            impute:   是否对研究样本做插补预测。
+            basic:    是否只跑基础步骤。
+
+        Returns:
+            (observed, prediction)，prediction 在 impute=False 时为 None。
+        """
