@@ -368,9 +368,11 @@ output/
 
 # 大型蛋白质组数据矩阵与量化报告（超过 GitHub 单文件限制或体积过大）
 # 这些是原始/中间数据，保留在本地即可，不要提交到远程仓库
-input/**/*.pr_matrix.tsv
-input/**/*.pg_matrix.tsv
-input/**/*.xlsx
+*.pr_matrix.tsv
+*.pg_matrix.tsv
+input/dyf/pr_matrix.tsv
+input/dyf/pg_matrix.tsv
+Accurate_Quantification_Report_v4_*.xlsx
 
 # 本地 git 操作备份文件
 .git_before_filter_backup.txt
