@@ -1,0 +1,16 @@
+Figure ID	Title	Description	Optional text
+F01	Overall quality	每个进样的检出特征数及 log2 丰度分布，按以下字段着色：	1
+F02	Number of Filtered IDs	按原因统计过滤的观测数。	0
+F03	Coefficient of variation	按特征估算对数正态 CV（比例），分组字段：	1
+F04	Principal component analysis	主成分投影，着色依据：	1
+F04A	Principal component analysis (Metadata correlation)	元数据与主成分的相关向量。	0
+F04B	Principal component analysis (Metadata Eta2)	元数据对主成分的解释方差比例。	0
+F05	Distribution of intensities	每个进样的丰度密度分布。	0
+F06	Dependency on covariate	按绝对相关系数选择特征，协变量：	1
+F07	Decision boundary estimation	丰度与检出概率的拟合曲线，选用模型：	1
+F08	Correlation of covariate	实测和随机打乱的特征相关系数分布，协变量：	1
+F09	Normalization factor distribution	归一化因子的分布。	0
+F10	Abundance versus completeness	平均丰度与完整性的六边形分箱及边缘分布。	0
+F11	Overall completeness	按检出率排序的特征完整性矩阵。	0
+F12	Imputation by covariate	按协变量展示缺失或遮蔽位置计数，协变量：	1
+F13	Normalization comparison	QC 和 Study 分行展示；细线为单次进样密度，粗线为各进样平均密度。所有面板使用同一分箱和坐标尺度。	0

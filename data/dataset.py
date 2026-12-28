@@ -76,13 +76,19 @@ def validate_files(info, inputs_dir):
             resolve_file(folder, cfg[key])
 
 
-# 测试一下
 if __name__ == "__main__":
-    import sys
+    # 测试一下
+    import argparse
 
-    inputs = Path(__file__).parent.parent / "input"
-    info = load_info(inputs / "data_info.json", inputs)
-    print(json.dumps(info, indent=2, ensure_ascii=False), file=sys.stderr)
-
-# python -m data.dataset
-# 因为使用的导包方法是相对路径
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--info",
+        type=Path,
+        default="input/data_info.json",
+        help="data_info.json 的路径",
+    )
+    parser.add_argument(
+        "--inputs", type=Path, default="input", help="各数据集目录所在的父目录"
+    )
+    args = parser.parse_args()
+    print(load_info(args.info, args.inputs))

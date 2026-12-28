@@ -1,0 +1,17 @@
+mode: analysis
+source: rank_audit
+run_id: "20261226_205931_auto"
+simulation_id: "20261226_205931_auto"
+
+pipelines: [PACS3, omicsGMF]
+workflow:
+  metrics: true
+  statistics: true
+  figures: true
+  report: true
+
+imputation_benchmark: true
+output:
+  report_pdf: true
+  dpi: 600
+  formats: [png, pdf]

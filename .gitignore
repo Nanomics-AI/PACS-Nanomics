@@ -364,3 +364,4 @@ FodyWeavers.xsd
 
 # 输出结果不要上传到 GitHub
 output/
+/report/

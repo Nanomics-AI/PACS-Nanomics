@@ -3,7 +3,7 @@ import json
 import pandas as pd
 
 from data.verify import verify
-from .quality import summarize
+from .scoring import summarize
 
 
 def diagnostics(folder, y, meta, repeat):

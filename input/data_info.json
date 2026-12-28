@@ -17,5 +17,14 @@
         "has_biogrp": false,
         "repeat": false
     },
-    "wj": null
+    "wj": {
+        "sample_id_hyphen_to_underscore": true,
+        "metadata": "metadata.xlsx",
+        "protein": "Result_P053_214_P143_130_report.pg_matrix.tsv",
+        "peptide": "Result_P053_214_P143_130_report.pr_matrix.tsv",
+        "helps": "Accurate_Quantification_Report_v4_望京.xlsx",
+        "helps_sheet": "Peptide_Long",
+        "has_biogrp": true,
+        "repeat": false
+    }
 }

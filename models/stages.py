@@ -3,15 +3,11 @@ import pandas as pd
 
 from data.files import require
 from data.verify import verify
+from .baseline_normalization import METHODS, median_normalize, normalize
 from .pacs import adapter as pacs
 from .omicsGMF import adapter as gmf
 
-
-def median_normalize(y):
-    """将各进样的 log2 中位数移至总体中位数。参数 y 为进样 × 蛋白矩阵。"""
-    med = y.median(axis=1)
-    require(med.notna().all(), "存在无观测进样")
-    return y.sub(med - med.median(), axis=0)
+HELPS_METHODS = pacs.HELPS_METHODS
 
 
 def fill_study(y, meta, prediction):
@@ -36,23 +32,34 @@ def parse_steps(steps):
     """允许使用三个有名称的阶段，也能重跑旧的三项列表快照。"""
     if isinstance(steps, dict):
         fields = ("normalize", "correct", "impute")
-        require(set(steps) <= set(fields), f"未知阶段 {set(steps) - set(fields)}")
+        unknown = set(steps) - set(fields) - {"qc_policy", "research"}
+        require(not unknown, f"未知阶段 {unknown}")
+        if "research" in steps:
+            require(type(steps["research"]) is bool and steps.get("correct") == "joint-normalization",
+                    "research 仅用于 PACS 联合拟合，需为布尔值")
+        if "qc_policy" in steps:
+            require(steps.get("correct") == "joint-normalization" and steps["qc_policy"] in ("fixed", "adaptive", "pooled"),
+                    "qc_policy 仅用于 PACS 联合拟合，须为 fixed、adaptive 或 pooled")
         steps = [steps.get(field) for field in fields]
     norm, correction, impute = steps
     # 只为历史运行快照保留旧名称的行为。
     if norm == "pacs-basic":
         norm = "normalization-only"
+    if norm in (*HELPS_METHODS, "pacs", "helps", "HELPs", "HELPS"):
+        require(correction in (None, "joint-normalization") and impute != "omicsGMF",
+                "HELPs 只能与 PACS 联合使用，不能接 omicsGMF 校正或插补。"
+                "请使用 HELPs + PACS 或 center-median + omicsGMF。")
     if norm == "pacs" and correction is None:
         norm, correction = "normalization-only", "joint-normalization"
         if impute == "pacs":
             impute = "joint-imputation"
-    require(norm in (None, "median", "normalization-only", "pacs"), f"未知归一化方法 {norm}")
+    require(norm in (None, *METHODS, "median", *HELPS_METHODS, "pacs"), f"未知归一化方法 {norm}")
     require(correction in (None, "joint-normalization", "omicsGMF"), f"未知校正方法 {correction}")
-    require(impute in (None, "joint-imputation", "omicsGMF"), f"未知插补方法 {impute}")
+    require(impute in (None, "joint-imputation", "conditional", "omicsGMF"), f"未知插补方法 {impute}")
     if correction == "joint-normalization":
-        require(norm == "normalization-only", "联合校正需要 normalization-only")
-        require(impute in (None, "joint-imputation"), "联合校正后仅支持原生联合插补")
-    if impute == "joint-imputation":
+        require(norm in HELPS_METHODS, "联合校正需要 normalization-only 或研究版 HELPS")
+        require(impute in (None, "joint-imputation", "conditional"), "联合校正后仅支持原生联合插补")
+    if impute in ("joint-imputation", "conditional"):
         require(correction == "joint-normalization", "联合插补需要 joint-normalization")
     return norm, correction, impute
 
@@ -72,21 +79,29 @@ def execute(tables, steps, options, folder):
     current = y
     if correction == "joint-normalization":
         # 三个原生模式共享同一次拟合，不能把已校正的矩阵送回 PACS。
+        research = isinstance(steps, dict) and steps.get("research", False)
+        policy = steps.get("qc_policy") if isinstance(steps, dict) else None
+        if research and meta.attrs["repeat"]:
+            policy = "adaptive"
         current, prediction = pacs.run(
             y, meta, helps, features, folder / "pacs", options["seed"],
-            impute == "joint-imputation", basic=False)
+            bool(impute), basic=False, rank=options.get("rank", "auto"), variant=norm,
+            conditional=impute == "conditional",
+            qc_policy=policy, research=research,
+            adjust_coverage=(research or options.get("single_coverage", False)) and not meta.attrs["repeat"])
         baseline = pd.read_csv(current.attrs["normalization_only_path"], index_col=0)
         verify(y, baseline)
         verify(baseline, current)
         yield "normalized", baseline
         yield "corrected", current
     elif norm:
-        if norm == "median":
-            current = median_normalize(y)
+        if norm in METHODS or norm == "median":
+            current = normalize(y, "center-median" if norm == "median" else norm)
         else:
             current, prediction = pacs.run(
                 y, meta, helps, features, folder / "pacs", options["seed"],
-                False, basic=norm == "normalization-only")
+                False, basic=norm in HELPS_METHODS, rank=options.get("rank", "auto"),
+                variant=norm if norm in HELPS_METHODS else "normalization-only")
         verify(y, current)
         yield "normalized", current
     if correction == "omicsGMF" or impute == "omicsGMF":

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PACS 与 omicsGMF 插补和校正结果</title>
+<style>
+:root{--ink:#122f42;--muted:#486273;--line:#d8e4e9;--teal:#00776a;--rust:#b14c24}
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f4;color:var(--ink);font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1190px;margin:auto;padding:32px 18px}
+.hero,section{padding:30px 4%;background:white;border-radius:14px;margin-bottom:24px;border:1px solid var(--line)}
+.hero{background:#123347;color:#fff;border:none}
+.hero p{color:#e0edf2;font-size:15px;max-width:970px}
+h1,h2,h3,p{margin:0 0 12px} h1{font-size:clamp(25px,4vw,44px);line-height:1.3}
+h2{font-size:32px;letter-spacing:.06em;margin:0} h3{font-size:22px;margin:28px 0 14px}
+small{display:block;font-weight:650;letter-spacing:.15em;color:#84d6c9;margin-bottom:10px}
+nav,header,.key{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+nav a{flex:1;min-width:230px;display:block;padding:14px 19px;border:1px solid #527284;border-radius:8px;background:#1c4256;color:#fff;text-decoration:none}
+nav a:hover{background:#225b6b}nav strong{font-size:21px}
+header{justify-content:space-between;border-bottom:2px solid var(--ink);margin-bottom:12px}
+p,footer,.key,header div{font-size:14px;color:var(--muted)}
+.callout{background:#edf6f4;color:#125c55;border-left:4px solid var(--teal);padding:12px 18px;font-size:16px}
+.key b:first-child{color:var(--teal)}.key b:nth-child(2){color:var(--rust)}.key b:before{content:"● ";font-size:18px}
+.key b:nth-child(2):before{content:"■ "}
+img{display:block;width:100%;margin:14px auto}
+.scroll{overflow-x:auto;margin:12px 0 16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+td,th{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line)}th{background:#e9f0f3}
+td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#edf6f4}
+details{border-top:1px solid var(--line);margin-top:14px;padding:13px 0 2px}
+summary{cursor:pointer;font-weight:650;color:#105d69}footer{padding-top:22px;font-size:12px;overflow-wrap:anywhere}
+@media print{body{background:white}main{padding:0}.hero,section{border:none;break-before:page}.hero{break-before:auto;background:white;color:var(--ink)}.hero p,nav a{color:var(--ink)}nav{display:none}table{font-size:10px}td,th{padding:5px}img,tr{break-inside:avoid}}
+</style>
+<main>
+<div class="hero">
+<small>PROTEOMICS &nbsp; / &nbsp; 配对实验</small>
+<h1>PACS 与 omicsGMF</h1>
+<p>插补误差与样本结构使用人工遮蔽后重新拟合的结果。QC CV、重复 Study CV、PCA 和差异分析来自同一输入的常规实验。各数据集独立比较，不把不同研究的误差合并排名。</p>
+<nav>{{CARDS}}</nav>
+</div>
+<section>
+<h3 style="margin-top:0">如何读这份报告</h3>
+<p>每轮只遮蔽 Study 中原本有真值的位置，QC 不遮蔽。MNAR 参数为 0 时随机遮蔽，为 1 时只遮蔽低丰度位置，中间值混合两者。参数不等于实际 MNAR 占比。两种算法共享同一掩码、同一初始蛋白集，分别重新拟合。</p>
+<p>PACS 先用 HELPS 归一化，再联合更新 Δβ、板效应、分组与低秩结构。omicsGMF 先做中位数中心化，再用 R 模型拟合。两条流程的差异包括归一化、技术约束和求解方法，不能把结果差异全部归因于 HELPS。</p>
+<p>表内横线表示不适用。可展开各阶段图和误差方向。<a href="tables.zip">下载同目录中的数值表</a></p>
+<details><summary>同档重复掩码有多相似？</summary>
+{{OVERLAP}}
+<p>每两轮遮蔽位置的交集数除以并集数，再对所有轮次对取平均。纯 MNAR 按低丰度阈值选取观测，阈值扰动很小，遮蔽位置可能高度重合。此时很小的标准差不代表对新材料有同样把握。</p></details>
+</section>
+{{SECTIONS}}
+</main>
+</html>

@@ -1,0 +1,6 @@
+Table ID	Description
+repeat_cv	按材料汇总跨板重复进样的线性尺度 CV（百分比）。
+pca	进样主成分得分及其样本标签。
+differential	按独立材料比较组间差异，采用 Welch 检验及组对内 BH 校正。
+design	模拟遮蔽的随机分量、低丰度分量及实际遮蔽比例。
+metrics	各处理阶段的重复性、缺失及覆盖统计。

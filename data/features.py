@@ -95,27 +95,3 @@ def make_feature_from_sample(meta, biogrp=True):
 
     design.insert(0, "intercept", 1.0)
     return design
-
-
-# 测试一下
-if __name__ == "__main__":
-    import sys
-    from pathlib import Path
-
-    from .read_file import read_metadata, read_protein
-
-    root = Path(__file__).parent.parent / "input" / "dyf"
-    meta_file = root / "metadata.xlsx"
-    pg_file = root / "pg_matrix.tsv"
-    pr_file = root / "pr_matrix.tsv"
-
-    meta = read_metadata(meta_file)
-    pg = read_protein(pg_file, meta)
-
-    peptides_features = make_feature_from_peptide(pg, pr_file, audit=dict())
-    print("肽段特征矩阵形状:", peptides_features.shape, file=sys.stderr)
-
-    sample_features = make_feature_from_sample(meta)
-    print("非QC样本设计矩阵形状:", sample_features.shape, file=sys.stderr)
-    print(sample_features.head())
-    # python -m data.features

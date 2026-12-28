@@ -1,0 +1,15 @@
+# 先运行算法，再分析本次结果，不重新生成模拟数据。
+mode: experiment+analysis
+source: validation
+pipelines: [PACS3, omicsGMF]
+
+workflow:
+  metrics: true
+  statistics: true
+  figures: true
+  report: true
+
+output:
+  report_pdf: true
+  dpi: 600
+  formats: [png, pdf]

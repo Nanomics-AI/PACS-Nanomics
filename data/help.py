@@ -192,26 +192,3 @@ def help_statistics(heavy):
     return screen.loc[heavy.index, ["valid_runs", "valid_QC", "QC_CV_pct"]].sort_values(
         ["valid_runs", "QC_CV_pct"], ascending=[False, True]
     )
-
-
-# 测试一下
-if __name__ == "__main__":
-    import sys
-    from pathlib import Path
-
-    from .read_file import read_metadata
-    from .files import resolve_file
-    from .help_methods import resolve_method
-
-    root = Path(__file__).parent.parent / "input" / "dyf"
-    meta = read_metadata(root / "metadata.xlsx")
-    helps_file = resolve_file(
-        root, "Accurate_Quantification_Report_v4_HELPsTest_filtered.xlsx"
-    )
-
-    _, specs = resolve_method("p8_7_complete_all")
-    heavy = processing_helps(helps_file, "Peptide_Long", meta, *specs)
-    print("HELP 矩阵形状:", heavy.shape, file=sys.stderr)
-    print("HELP 提取统计:", heavy.attrs["HELP_extraction"], file=sys.stderr)
-    print("逐肽段统计前 5 行:", file=sys.stderr)
-    print(help_statistics(heavy).head(5), file=sys.stderr)

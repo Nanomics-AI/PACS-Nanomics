@@ -1,6 +1,6 @@
 """隔离 Python 与 R 的矩阵交换和运行环境。"""
 import shutil
-from runtime import runtime
+from pipeline.runtime import runtime
 from pathlib import Path
 import subprocess
 
@@ -43,4 +43,3 @@ def run(y, meta, out, seed, rank, impute, *, correct=True):
     observed = pd.read_csv(out / "adjusted.csv", index_col=0)
     prediction = pd.read_csv(out / "predicted.csv", index_col=0) if impute else None
     return observed, prediction
-

@@ -1,7 +1,8 @@
 """从一次阶段输出生成可独立复核的统计表。"""
-from .analysis import differential, pca
-from .quality import repeat_cv, summarize
-from .imputation.coverage import coverage
+from .difference_analysis import differential
+from .pca import pca
+from .results_log import save_table
+from .scoring import coverage, repeat_cv, summarize
 
 
 def evaluate(y, meta, cfg, initial, folder, before=None):
@@ -21,16 +22,16 @@ def evaluate(y, meta, cfg, initial, folder, before=None):
         stats.update(coverage(before, y, meta))
     details = {}
     if repeat:
-        repeat_cv(y.where(initial.notna()), meta).to_csv(folder / "repeat_cv.csv", index=False)
+        save_table(repeat_cv(y.where(initial.notna()), meta), folder / "repeat_cv.csv")
     else:
         details["repeat_skip"] = "未声明跨板重复"
     scores, details["variance_pct"] = pca(y, meta)
     if scores is not None:
-        scores.to_csv(folder / "pca.csv")
+        save_table(scores, folder / "pca.csv", index=True)
     if cfg.get("has_biogrp", True):
         diff, reason = differential(y, meta)
         if diff is not None:
-            diff.to_csv(folder / "differential.csv", index=False)
+            save_table(diff, folder / "differential.csv")
         else:
             details["diff_skip"] = reason
     else:
