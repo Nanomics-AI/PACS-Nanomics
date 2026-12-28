@@ -1,7 +1,6 @@
 mode: analysis
-source: rank_audit
-run_id: "20261226_205931_auto"
-simulation_id: "20261226_205931_auto"
+source: validation
+run_id: "20261228_112120_371808"
 
 pipelines: [PACS3, omicsGMF]
 workflow:
@@ -10,7 +9,8 @@ workflow:
   figures: true
   report: true
 
-imputation_benchmark: true
+# 有匹配的模拟结果后，再填写 simulation_id 并开启插补评估。
+imputation_benchmark: false
 output:
   report_pdf: true
   dpi: 600

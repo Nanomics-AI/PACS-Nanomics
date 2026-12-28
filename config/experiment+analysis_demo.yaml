@@ -1,0 +1,18 @@
+# 仅运行算法并保存新的运行快照。
+mode: experiment
+source: validation
+pipelines: [PACS3]
+# 仅控制拟合时使用肽段理化协变量，不改变蛋白筛选。
+feature_covariates:
+  PACS3: true
+
+workflow:
+  metrics: true
+  statistics: true
+  figures: true
+  report: true
+
+output:
+  report_pdf: true
+  dpi: 600
+  formats: [png, pdf]

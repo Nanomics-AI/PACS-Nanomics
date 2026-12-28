@@ -1,0 +1,11 @@
+{
+    "dyf_demo": {
+        "metadata": "metadata.xlsx",
+        "protein": "pg_matrix.tsv",
+        "peptide": "pr_matrix.tsv",
+        "helps": "Accurate_Quantification_Report_v4_HELPsTest_filtered.xlsx",
+        "helps_sheet": "Peptide_Long",
+        "has_biogrp": true,
+        "repeat": true
+    }
+}

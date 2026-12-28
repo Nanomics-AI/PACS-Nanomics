@@ -62,3 +62,5 @@
 Accurate_Quantification_Report_v4_*.xlsx filter=lfs diff=lfs merge=lfs -text
 input/dyf/pg_matrix.tsv filter=lfs diff=lfs merge=lfs -text
 input/dyf/pr_matrix.tsv filter=lfs diff=lfs merge=lfs -text
+input_demo/dyf_demo/pr_matrix.tsv filter=lfs diff=lfs merge=lfs -text
+input_demo/dyf_demo/pg_matrix.tsv filter=lfs diff=lfs merge=lfs -text
