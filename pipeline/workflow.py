@@ -24,11 +24,14 @@ def check_pipelines(pipelines):
 def resolve(config, args):
     """合并显式命令行开关与工作流默认值，实验参数仅从预设读取。"""
     unknown = set(config) - {"mode", "source", "run_id", "simulation_id", "pipelines", "rank",
-                             "workflow", "output", "imputation_benchmark"}
+                             "workflow", "output", "imputation_benchmark", "feature_covariates"}
     require(not unknown, f"未知工作流字段 {unknown}")
     mode = args.mode or config["mode"]
     if mode != config["mode"]:
-        config = {key: config[key] for key in ("source", "pipelines", "output") if key in config}
+        shared = ["source", "pipelines", "output"]
+        if mode != "analysis":
+            shared.append("feature_covariates")
+        config = {key: config[key] for key in shared if key in config}
     require(mode in MODES, f"无效模式 {mode}")
     plan = dict(config, mode=mode)
     for key in ("source", "run_id", "simulation_id", "imputation_benchmark"):
@@ -44,6 +47,7 @@ def resolve(config, args):
             require(isinstance(value, str) and value and Path(value).name == value and value != ".."
                     and not set(value).intersection("*?[]"), f"{key} 必须是单个目录名")
     if mode == "analysis":
+        require("feature_covariates" not in config, "analysis 沿用实验快照中的肽段协变量设置")
         require("rank" not in config, "analysis 沿用已保存的选秩结果，不能设置 rank")
         require("run_id" in plan, "analysis 需要 run_id")
     else:
@@ -72,6 +76,11 @@ def resolve(config, args):
             require(len(names) == 2 and plan.get("simulation_id"), "配对插补评价需要两条流程和 simulation_id")
         return plan, None
     preset = experiment_options()
+    switches = config.get("feature_covariates", {})
+    require(isinstance(switches, dict) and set(switches) <= preset["feature_covariates"].keys()
+            and all(type(value) is bool for value in switches.values()),
+            "feature_covariates 仅支持 PACS3、omicsGMF，值须为布尔值")
+    preset["feature_covariates"].update(switches)
     if "rank" in config:
         preset["rank"] = config["rank"]
     preset["pipelines"] = {name: preset["pipelines"][name] for name in names}

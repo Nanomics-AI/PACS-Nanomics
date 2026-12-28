@@ -211,7 +211,14 @@ class WorkflowTest(unittest.TestCase):
             self.assertNotIn("火山图", html)
             self.assertFalse((dest / "volcano_summary.csv").exists())
             self.assertIn("<td>Filter</td>", html)
-            self.assertIn("常规实验入选模型", html)
+            self.assertIn("<h2>Project overview</h2>", html)
+            self.assertNotIn("常规实验入选模型", html)
+            self.assertNotIn("常规实验各候选秩与验证误差", html)
+            self.assertIn("Study RMSE", html)
+            self.assertIn("GMF CV MSE", html)
+            self.assertEqual(html.count("模型纳入板号（plate）以估计板效应。由于本数据集未提供生物分组，"
+                                        "模型使用进样类型（Study / QC）作为受保护的分组变量，"
+                                        "以保留研究样本与质控样本之间的丰度差异。"), 2)
             self.assertIn("rank_selection.csv", html)
             self.assertFalse((dest / "PACS_Analysis_Report.pdf").exists())
             self.plan["output"]["report_pdf"] = True

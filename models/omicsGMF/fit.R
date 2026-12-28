@@ -27,6 +27,20 @@ a <- t(y[,keep,drop=FALSE])
 settings <- list(x=a, X=X, family=gaussian(), ntop=NULL, scale=FALSE,
                  method="sgd", sampling="block", control.alg=list(maxiter=2000L, verbose=FALSE),
                  control.init=list(niter=5))
+if (file.exists("feature_covariates.csv")) {
+  features <- as.matrix(read_table("feature_covariates.csv"))
+  stopifnot(identical(rownames(features), colnames(y)))
+  storage.mode(features) <- "double"
+  stopifnot(all(is.finite(features)))
+  # 保留原有的进样截距，在通过支持度筛选的蛋白上标准化并去除共线列。
+  z <- features[keep,,drop=FALSE]
+  z <- z[,apply(z, 2, sd) > 0, drop=FALSE]
+  if (!ncol(z)) stop("omicsGMF 筛选后的肽段协变量全部为常量")
+  z <- scale(z)
+  decomp <- qr(z)
+  settings$Z <- cbind("(Intercept)"=1, z[,decomp$pivot[seq_len(decomp$rank)],drop=FALSE])
+  write.csv(settings$Z, "feature_design.csv")
+}
 if (args[3] == "auto") {
   candidates <- c(1L, 2L, 4L, 8L)
   candidates <- candidates[candidates < min(nrow(a), ncol(a) - ncol(X))]
@@ -46,6 +60,9 @@ if (args[3] == "auto") {
 }
 if (rank <= 0 || min(dim(a)) <= rank) stop("无效的 omicsGMF 秩，请检查分组和板号")
 fit <- do.call(calculateGMF, c(settings, list(ncomponents=rank, crossval=FALSE)))
+if (!is.null(settings$Z)) {
+  stopifnot(isTRUE(all.equal(unname(attr(fit, "Z")), unname(settings$Z), check.attributes=FALSE)))
+}
 beta <- attr(fit, "Beta")
 if (is.null(beta)) beta <- attr(fit, "B")
 if (nrow(beta) != ncol(X)) beta <- t(beta)

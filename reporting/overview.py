@@ -5,7 +5,7 @@ import pandas as pd
 
 
 def overview(run, plan, stages, cv, audit):
-    """首页统一使用筛选后的研究进样统计缺失，避免混入 QC。"""
+    """按各阶段实际的 Study 进样和蛋白集合计算缺失率。"""
     raw = stages.iloc[0]
     meta = pd.read_csv(run / "data/metadata.csv", index_col=0)
     study = meta.role.eq("study")
@@ -13,15 +13,36 @@ def overview(run, plan, stages, cv, audit):
         ("数据集", run.parent.name.upper()),
         ("实验编号", run.name),
         ("分析方法", " / ".join(m for m in cv if m != "Raw") or "Filter"),
-        ("研究进样 / 校准 QC / 全部进样",
+    ]
+    screen_path = run / "data/sample_screen.csv"
+    if screen_path.is_file():
+        screen = pd.read_csv(screen_path)
+        before = screen.loc[screen.role.eq("study")]
+        rows.append(("筛选前 研究进样 / 校准 QC / 全部进样",
+                     f"{len(before):,} / {screen.role.eq('calibration').sum():,} / {len(screen):,}"))
+        rows.append(("筛选前 研究样本所在板数", before.plate.nunique()))
+        total = len(before) * audit.get("input_proteins", 0)
+        if total:
+            missing = total - before.detected_proteins.sum()
+            rows.append(("筛选前 Study 缺失数（比例）", f"{missing:,}（{missing/total:.2%}）"))
+    elif audit.get("sample_filter"):
+        rows.append(("筛选前 全部进样", f"{audit['sample_filter']['input_runs']:,}"))
+    if "input_proteins" in audit:
+        rows.append(("筛选前 蛋白组数", f"{audit['input_proteins']:,}"))
+    rows.extend([
+        ("Filter 筛选后 研究进样 / 校准 QC / 全部进样",
          f"{study.sum():,} / {meta.role.eq('calibration').sum():,} / {len(meta):,}"),
-        ("研究样本所在板数", meta.loc[study, "plate"].nunique()),
+        ("Filter 筛选后 研究样本所在板数", meta.loc[study, "plate"].nunique()),
         ("Filter 筛选后蛋白组数", f"{int(raw.proteins):,}"),
         ("可评估跨板重复性的 Study 材料数", int(raw.repeat_materials)),
-    ]
-    retained = (audit.get("helps") or {}).get("n_retained")
+    ])
+    helps = audit.get("helps") or {}
+    retained = helps.get("n_retained")
     if retained is not None:
-        rows.append(("保留的 HELPs 特征数", retained))
+        if "n_input" in helps:
+            rows.append(("HELPs 输入 / 保留（按肽段去重）", f"{helps['n_input']:,} / {retained:,}"))
+        else:
+            rows.append(("保留的 HELPs 特征数", retained))
     rows.append(("Filter Study 缺失数（比例）",
                  f"{int(raw.study_missing):,}（{raw.study_missing_pct:.2f}%）"))
     for row in stages[stages.stage.str.endswith("/imputed")].itertuples():
@@ -47,7 +68,7 @@ def overview(run, plan, stages, cv, audit):
     <div class="eyebrow">PACS　 /　 PROTEOMICS</div>
     <h1>蛋白组数据质量与归一化分析报告</h1>
     <p>比较各处理阶段的技术波动、样本结构与缺失情况。校准 QC 参与拟合，不能作为独立验证。插补值为模型估计值。</p>
-    <h2>Project overview <small>项目概览</small></h2>
+    <h2>Project overview</h2>
     <table><thead><tr><th>项目</th><th>结果</th></tr></thead><tbody>{body}</tbody></table></div>"""
 
 
@@ -89,11 +110,15 @@ def filter_summary(snapshot, stages, audit):
     else:
         parts.append(f"<p>实验未保存蛋白检出筛选明细。Filter 包含 {int(baseline.proteins):,} 个蛋白组。</p>")
     helps = audit.get("helps")
+    if helps:
+        count = f"输入 {helps['n_input']:,} 条" if "n_input" in helps else "输入数量未记录"
+        parts.append(f"<h3>HELPs 内标筛选</h3><p>在保留的进样中按肽段去重，{count}，"
+                     f"最终保留 {helps['n_retained']:,} 条内标。内标单独筛选，不决定上面的蛋白组去留。</p>")
     if helps and snapshot["options"].get("helps") == "p8_7_complete_all":
-        parts.append(f"<h3>HELPs 内标筛选</h3><p>内标单独筛选，不决定上面的蛋白组去留。"
+        parts.append("<p>"
                      "要求峰检测为 PASS、共同离子对至少 2 个，且所有进样的峰面积均为有限正数。"
                      "先要求至少 8 个扫描点。若完整内标不足 5 条或没有一条的 QC CV ≤ 15%，改用 7 个扫描点。"
-                     f"本次使用至少 {helps['min_scan_points']} 个扫描点，保留 {helps['n_retained']} 条内标。"
+                     f"本次使用至少 {helps['min_scan_points']} 个扫描点。"
                      "15% 用于判断是否调整扫描点门槛，不用于逐条剔除内标。</p>")
         if helps.get("trials"):
             final = helps["trials"][-1]

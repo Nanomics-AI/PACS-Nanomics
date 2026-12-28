@@ -6,6 +6,8 @@ from unittest.mock import patch
 
 import pandas as pd
 from models.presets import experiment_options
+from pipeline.cli import parse_args
+from pipeline.workflow import resolve
 
 from models.stages import execute, parse_steps
 
@@ -17,7 +19,8 @@ class NativeModesTest(unittest.TestCase):
         self.root = Path(tmp.name)
         self.y = pd.DataFrame({"p": [1., 4., None], "p2": [2., 5., 6.]}, index=["q", "s", "t"])
         self.meta = pd.DataFrame({"role": ["calibration", "study", "study"]}, index=self.y.index)
-        self.tables = self.y, self.meta, None, None
+        self.features = pd.DataFrame({"peptide_length": [10, 15]}, index=self.y.columns)
+        self.tables = self.y, self.meta, None, self.features
         self.meta.attrs["repeat"] = True
         self.options = experiment_options()
         self.assertEqual(self.options["pipelines"]["PACS3"]["qc_policy"], "pooled")
@@ -46,6 +49,22 @@ class NativeModesTest(unittest.TestCase):
         for call in (pacs.call_args, gmf.call_args):
             self.assertTrue(call.args[-1])
         self.assertFalse(pacs.call_args.kwargs["basic"])
+        self.assertIs(pacs.call_args.args[3], self.features)
+        self.assertIs(gmf.call_args.kwargs["features"], self.features)
+
+        for name in ("PACS3", "omicsGMF"):
+            config = {"mode": "experiment", "feature_covariates": {name: False}}
+            _, options = resolve(config, parse_args([]))
+            for method, steps in options["pipelines"].items():
+                dict(execute(self.tables, steps, options, self.root / f"{name}_off_{method}"))
+            self.assertIs(pacs.call_args.args[3], None if name == "PACS3" else self.features)
+            self.assertIs(gmf.call_args.kwargs["features"], None if name == "omicsGMF" else self.features)
+
+    def test_invalid_feature_switches(self):
+        """拒绝拼错的方法名和字符串形式的开关。"""
+        for switches in ({"omicsGMF": "false"}, {"PACS": True}, False):
+            with self.assertRaisesRegex(ValueError, "feature_covariates"):
+                resolve({"mode": "experiment", "feature_covariates": switches}, parse_args([]))
 
     def test_no_skipping_joint_correction(self):
         with self.assertRaises(ValueError):

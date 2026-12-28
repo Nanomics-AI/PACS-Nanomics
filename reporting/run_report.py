@@ -27,9 +27,11 @@ def generate(dest, run, plan):
         nav.append(f'<a href="#{key}">{label}</a>')
         parts.append(f'<section id="{key}"><h2><span>{len(nav)-1:02}</span>{label}</h2>')
 
-    ranks = None
     audit_path = run / "data/audit.json"
     audit = json.loads(audit_path.read_text(encoding="utf8")) if audit_path.is_file() else {}
+    help_screen = run / "data/HELP_screen.csv"
+    if audit.get("helps") and help_screen.is_file():
+        audit["helps"]["n_input"] = pd.read_csv(help_screen, keep_default_na=False).Peptide.nunique()
     parts.append(overview(run, plan, stages, cv, audit))
     section("filter", "筛选标准与结果")
     parts.append(filter_summary(snapshot, stages, audit))
@@ -37,11 +39,7 @@ def generate(dest, run, plan):
         parts.append('<p class="warning">HELPs 筛选未达到完整性或 QC CV 要求。结果使用最后一组阈值，请谨慎解读。</p>')
 
     section("algorithms", "算法与评价设计")
-    parts.append(algorithm_summary(snapshot, stages))
-    if (dest / "rank_selection.csv").is_file():
-        ranks = pd.read_csv(dest / "rank_selection.csv")
-        chosen = ranks.loc[ranks.selected, ["method", "rank", "criterion", "score"]]
-        parts.append(table(chosen, "rank_selection.csv", "常规实验入选模型", True))
+    parts.append(algorithm_summary(snapshot, stages, run))
     parts.append("<h3>Study 研究样本</h3><p>用 Study 进样计算缺失率、填补比例和 PCA。"
                  "不同研究材料之间存在生物差异，把它们一起计算 CV 会混入这些差异。</p>")
     repeats = int(stages.iloc[0].repeat_materials)
@@ -131,6 +129,10 @@ def generate(dest, run, plan):
         scores = pd.read_csv(dest / "imputation.csv")
         overall = scores.loc[scores.mechanism == "ALL"].copy()
         parts.append(f'<small>模拟编号 {escape(plan["simulation_id"])} 共 {overall.case.nunique()} 轮遮蔽</small>')
+        spec = run.parent / "imputation" / plan["simulation_id"] / "simulation.json"
+        rate = json.loads(spec.read_text(encoding="utf8"))["mistot"]
+        parts.append(f"<p>各轮固定的目标遮蔽比例为 <b>{rate:.2%}</b>，仅对筛选后 Study 的已观测位置新增缺失。"
+                     "自然缺失和 QC 不参与遮蔽。实际比例会随 MNAR 权重及随机抽样波动。</p>")
         if "coverage" not in overall:
             raise ValueError("缺少各方法独立覆盖率，请先执行 --only metrics 更新 imputation.csv")
         overall[["coverage", "common_coverage"]] *= 100
@@ -152,8 +154,8 @@ def generate(dest, run, plan):
             selected = pd.read_csv(dest / "imputation_ranks.csv")
             if "failure" in selected and selected.failure.notna().any():
                 count = selected.failure.notna().sum()
-                parts.append(f'<p class="warning">有 {count} 轮的 PACS3 部分候选秩未收敛。每轮均已选出收敛模型并计入比较，详情见选秩表。</p>')
-            parts.append(table(selected, "imputation_ranks.csv", "各轮遮蔽后的选秩结果"))
+                parts.append(f'<p class="warning">有 {count} 轮的 PACS3 部分候选秩未收敛。每轮均已选出收敛模型并计入比较。</p>')
+            parts.append('<p>每轮先遮蔽，再分别重新选秩并拟合。<a href="imputation_ranks.csv" download>下载逐轮选秩记录</a></p>')
 
     if (dest / "tests.csv").exists():
         section("tests", "配对检验")
@@ -170,10 +172,8 @@ def generate(dest, run, plan):
                 ("模型秩", options.get("rank")), ("HELPs 筛选方案", options.get("helps"))]
     parts.append("<table>" + "".join(f"<tr><td>{label}</td><td>{escape(str(value))}</td></tr>"
                                      for label, value in settings if value is not None) + "</table>")
-    if ranks is not None:
-        ranks["selected"] = ranks.selected.map({True: "是", False: "否"})
-        parts.append("<p>两种方法独立选秩，内部误差仅供各自选秩使用。PACS3 排除未收敛的候选并记录原因。模拟实验在每次遮蔽后重新选秩。</p>")
-        parts.append(table(ranks, "rank_selection.csv", "常规实验各候选秩与验证误差"))
+    if (dest / "rank_selection.csv").is_file():
+        parts.append('<a href="rank_selection.csv" download>下载常规实验选秩记录</a>')
     parts.append("<details><summary>原始实验配置</summary><pre>" +
                  escape(json.dumps(snapshot["options"], ensure_ascii=False, indent=2)) + "</pre></details></section>")
     html = page(dest, dataset, nav, parts)

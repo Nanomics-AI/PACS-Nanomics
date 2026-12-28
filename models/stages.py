@@ -74,6 +74,9 @@ def execute(tables, steps, options, folder):
         folder: 单条流程的独立输出目录。
     """
     y, meta, helps, features = tables
+    # 旧快照中只有 PACS 使用肽段协变量。
+    switches = options.get("feature_covariates", {"PACS3": True, "omicsGMF": False})
+    pacs_features = features if switches["PACS3"] else None
     norm, correction, impute = parse_steps(steps)
     folder.mkdir()
     current = y
@@ -84,7 +87,7 @@ def execute(tables, steps, options, folder):
         if research and meta.attrs["repeat"]:
             policy = "adaptive"
         current, prediction = pacs.run(
-            y, meta, helps, features, folder / "pacs", options["seed"],
+            y, meta, helps, pacs_features, folder / "pacs", options["seed"],
             bool(impute), basic=False, rank=options.get("rank", "auto"), variant=norm,
             conditional=impute == "conditional",
             qc_policy=policy, research=research,
@@ -99,7 +102,7 @@ def execute(tables, steps, options, folder):
             current = normalize(y, "center-median" if norm == "median" else norm)
         else:
             current, prediction = pacs.run(
-                y, meta, helps, features, folder / "pacs", options["seed"],
+                y, meta, helps, pacs_features, folder / "pacs", options["seed"],
                 False, basic=norm in HELPS_METHODS, rank=options.get("rank", "auto"),
                 variant=norm if norm in HELPS_METHODS else "normalization-only")
         verify(y, current)
@@ -107,7 +110,8 @@ def execute(tables, steps, options, folder):
     if correction == "omicsGMF" or impute == "omicsGMF":
         adjusted, prediction = gmf.run(
             current, meta, folder / "omicsGMF", options["seed"], options["rank"],
-            impute == "omicsGMF", correct=bool(correction))
+            impute == "omicsGMF", correct=bool(correction),
+            features=features if switches["omicsGMF"] else None)
         if correction:
             verify(current, adjusted)
             current = adjusted

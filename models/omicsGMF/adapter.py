@@ -7,7 +7,7 @@ import subprocess
 import pandas as pd
 
 
-def run(y, meta, out, seed, rank, impute, *, correct=True):
+def run(y, meta, out, seed, rank, impute, *, correct=True, features=None):
     """拟合一次，返回同一尺度的观测值及可选预测。
 
     Args:
@@ -18,10 +18,15 @@ def run(y, meta, out, seed, rank, impute, *, correct=True):
         rank: 潜在成分数。
         impute: 是否输出预测矩阵。
         correct: 是否减去中心化板效应。
+        features: 按蛋白编号索引的肽段理化协变量。
     """
     if not y.index.equals(meta.index):
         raise ValueError("omicsGMF 输入进样顺序不一致")
     out.mkdir(parents=True)
+    if features is not None:
+        if not features.index.is_unique or set(features.index) != set(y.columns):
+            raise ValueError("omicsGMF 蛋白协变量编号与蛋白表不一致")
+        features.loc[y.columns].rename_axis("protein_id").to_csv(out / "feature_covariates.csv")
     y.to_csv(out / "matrix.csv")
     design = meta[["plate", "role"]].copy()
     if not meta.biological_group.equals(meta.role):

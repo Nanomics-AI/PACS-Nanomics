@@ -39,6 +39,7 @@ class CommandLineTest(unittest.TestCase):
         main.main(["--config", "config/experiment.yaml", "--dataset", "d", "--rank", "4", "--seed", "7", "--min-study", "5",
                    "--no-plot", "--no-precursors", "--output-dir", "custom output"])
         opts = run.call_args.args[2]
+        self.assertEqual(opts["feature_covariates"], {"PACS3": False, "omicsGMF": False})
         self.assertEqual([opts[k] for k in ["rank", "seed", "min_study", "plot", "precursors"]],
                          [4, 7, 5, False, False])
         self.assertEqual(run.call_args.args[3], Path("custom output/validation"))
