@@ -54,23 +54,40 @@ QC 箱线图纵轴使用 CV 比例，0.1 对应统计表的 10%。默认不显�
 
 ## 运行环境
 
-Python 3.10 或以上，安装 `requirements.txt` 中的依赖。本项目依赖放在 conda 环境 **`Proteomics`** 中（`~/anaconda3/envs/Proteomics/python.exe`）。
-
-- **PACS**：默认用当前 Python 启动子进程。
-- **omicsGMF**：用系统 PATH 中的 `Rscript` 运行 `fit.R`；完整拟合需要 R 中的 omicsGMF 和 SummarizedExperiment。
-- **遮蔽模拟**：用 R 运行 `simulate.R`。
-- 仅做前处理、复核已有结果或重建报告时**无需启动 R**。
-
-通过 `--pacs-python`、`--rscript`、`--mask-rscript`、`--gmf-library` 指定解释器和 R 库。使用 WSL 时增加 `--gmf-wsl` 并提供 Linux 库路径。
+Python 3.10 或以上，安装 `requirements.txt` 中的依赖。
 
 ## 数据语义
 
-- `sample_name` 标识材料；`group == "QC"` 属于校准进样。`has_biogrp` 为 `false` 表示研究样本生物分组未知，原表照常归档，模型副本只传递进样角色，PACS 固定接口中的 `biological_group` 此时仅为角色占位。R 设计表不含生物组效应。PCA 显示板号和角色，跳过生物组差异检验。
-- `repeat` 独立控制跨板重复。设为 `false` 时不计算研究样本重复 CV；设为 `true` 时将相同材料同一板的技术进样按 log2 均值合并，再对该材料各板都有观测的蛋白在线性尺度计算样本 CV（先取每个材料的蛋白中位数，再取材料中位数），至少要有两块板。QC CV 用所有 QC 均有观测的蛋白。CV 保留原始观测掩码，避免由插补直接改变重复性评价。
-- `filtered` 对应 `data/protein.csv`。各算法的标准矩阵是**进样 × 蛋白、log2 尺度**。R 只校正设计满秩且有效进样数至少为设计列数加 3 的蛋白；未支持的蛋白保留输入（详见 `support.csv`）。最终只填研究样本，QC 缺失不填。
-- PCA 先逐蛋白中心化，缺失仅在计算 PCA 时用该蛋白均值代入。差异分析排除 QC，先按材料合并 log2 技术重复，每组至少两个独立材料，组间逐对 Welch 检验，在每个对比内做 BH 校正；log2FC 为 comparison 减 reference。该分析未单独建模板效应或插补不确定性，适用于探索。
+```
+{
+    "dyf": {
+        "metadata": "metadata.xlsx",
+        "protein": "pg_matrix.tsv",
+        "peptide": "pr_matrix.tsv",
+        "helps": "Accurate_Quantification_Report_v4_HELPsTest_filtered.xlsx",
+        "helps_sheet": "Peptide_Long",
+        "has_biogrp": true,
+        "repeat": true
+    },
+    "sc": {
+        "metadata": "metadata.xlsx",
+        "protein": "Plate1-16_QC_report.pg_matrix.tsv",
+        "peptide": "Plate1-16_QC_report.pr_matrix.tsv",
+        "helps": "helps.xlsx",
+        "helps_sheet": null,
+        "has_biogrp": false,
+        "repeat": false
+    },
+    "wj": {
+        "sample_id_hyphen_to_underscore": true,
+        "metadata": "metadata.xlsx",
+        "protein": "Result_P053_214_P143_130_report.pg_matrix.tsv",
+        "peptide": "Result_P053_214_P143_130_report.pr_matrix.tsv",
+        "helps": "Accurate_Quantification_Report_v4_望京.xlsx",
+        "helps_sheet": "Peptide_Long",
+        "has_biogrp": true,
+        "repeat": false
+    }
+}
+```
 
-
-## 开发与验证
-
-运行 `python -m pytest -q -p no:cacheprovider`。参见[目录与模块职责](ARCHITECTURE.md)、[插补与评价](docs/imputation.md)。`docs/notes/` 保存项目历史说明，旧命令仅供追溯。
