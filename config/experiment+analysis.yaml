@@ -1,11 +1,10 @@
-# 先运行算法，再分析本次结果，不重新生成模拟数据。
+# 先运行算法，再分析本次结果
 mode: experiment+analysis
 source: validation
-pipelines: [PACS3, omicsGMF]
+pipelines: [PACS3]
 # 仅控制拟合时使用肽段理化协变量，不改变蛋白筛选。
 feature_covariates:
   PACS3: true
-  omicsGMF: true
 
 workflow:
   imputation: true

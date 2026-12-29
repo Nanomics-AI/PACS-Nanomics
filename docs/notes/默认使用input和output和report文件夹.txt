@@ -1,5 +1,0 @@
-$env:PACS_INPUT = ""
-$env:PACS_OUTPUT = ""
-$env:PACS_REPORT = ""
-
-# 更换可以重新设置环境变量

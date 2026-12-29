@@ -1,8 +1,0 @@
-按照 omicsGMF 的模拟插补设计
-
-metrics/sim_imputation.py 调用同目录的 simulate.R 和 Impute_MAR_MNAR.R 生成模拟缺失掩码。
-
-要点：
-- omicsGMF 的插补是基于矩阵分解（generalized multiplicative factorization，广义乘性分解）对缺失值做预测补全。
-- 插补指标/模块应该复刻 omicsGMF 的插补思路，评估补全质量（比如补全后的 QC CV、缺失位置的合理性等）。
-- 模拟脚本是 metrics 的一部分，专注「插补」这一件事，不掺和筛选/归一化/校正。

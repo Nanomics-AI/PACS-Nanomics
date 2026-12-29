@@ -39,6 +39,8 @@ def _run(args):
         value = getattr(args, key)
         if value is not None:
             options[key] = None if key == "helps" and value.lower() == "none" else value
+    if not options["precursors"]:
+        options["feature_covariates"] = dict.fromkeys(options["feature_covariates"], False)
     select_stages(options, args)
     if args.imputation:
         from simulation.imputation_benchmark import benchmark
@@ -94,6 +96,7 @@ def main(argv=None):
     token = runtime.set(selected)
     try:
         if args.resume_simulation:
+            require("pacsv303" not in (args.pipelines or []), "旧模拟续跑只支持 PACS3 和 omicsGMF，请使用 --imputation")
             from simulation.paired import resume
             require((args.mode or yaml.safe_load(args.config.read_text(encoding="utf8"))["mode"]) == "experiment",
                     "模拟续跑需要 experiment 模式")

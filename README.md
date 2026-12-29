@@ -1,93 +1,116 @@
-# PACS3 与 omicsGMF
+# PACS3 如何运行
 
-在项目根目录使用 `main.py`。无参数时只分析已有结果。三个配置共享 [算法预设](models/presets.py)，每次运行的配置见 `config.json`，自动选出的秩见各方法的 `rank_selection.csv`。
+入口是项目根目录的 `main.py`。以下命令都在项目根目录的 PowerShell 中执行。
+
+- **首次运行**建议用 `experiment+analysis`，一次完成模型拟合、指标计算、绘图和报告生成。
+- **已有结果**可直接用 `analysis`。不带参数的 `python main.py` 默认读取 [config/analysis.yaml](config/analysis.yaml) 中指定的运行编号，不会自动选择最新结果。
+
+## 1. 了解目录结构
+
+```text
+项目根目录/
+├── main.py                         # 运行入口
+├── requirements.txt                # Python 依赖
+├── config/
+│   ├── experiment.yaml             # 只运行算法
+│   ├── analysis.yaml               # 只分析已有结果
+│   └── experiment+analysis.yaml    # 运行算法并分析本次结果
+├── input/                          # 默认输入根目录
+│   ├── data_info.json              # 数据集清单，文件名固定
+│   ├── dyf/                        # 目录名与清单中的数据集名一致
+│   │   ├── metadata.xlsx
+│   │   ├── pg_matrix.tsv
+│   │   ├── pr_matrix.tsv
+│   │   └── Accurate_Quantification_Report_v4_HELPsTest_filtered.xlsx
+│   ├── sc/
+│   └── wj/
+├── input_demo/                     # 可选的示例输入根目录
+│   ├── data_info.json
+│   └── dyf_demo/
+├── models/                         # 算法实现和预设
+├── pipeline/                       # 命令行参数和工作流
+├── output/                         # 矩阵、模型快照和模拟预测
+└── report/                         # 分析表、统计检验、图件和报告
+```
+
+## 2. 准备运行环境
+
+1. **Python 环境**：请使用 Python 3.10+ 虚拟环境，并执行 `python -m pip install -r requirements.txt` 安装所需依赖。
+2. **R 环境（可选）**：如需运行 `omicsGMF` 模块，请额外安装 R 包 `omicsGMF`。
+
+## 3. 选择输入目录、算法配置和数据集
+
+输入根目录 `input_dir` 默认为 `input/`。**清单必须命名为 `data_info.json`，并放在输入根目录下。** 清单中的每个顶层键对应一个同名子目录，子目录中的文件名按清单填写。可参考 [默认清单](input/data_info.json) 和 [示例清单](input_demo/data_info.json)。
+
+首次试跑可使用示例数据并生成报告。将 `--input-dir` 指向包含清单的目录，用 `--dataset` 选择清单中的数据集。
+
+```powershell
+python main.py --config config/experiment+analysis_demo.yaml --mode experiment+analysis --input-dir ./input_demo --dataset dyf_demo
+```
+
+使用默认输入目录时可省略 `--input-dir`。例如，只运行 `input/dyf/` 并生成报告。
+
+```powershell
+python main.py --mode experiment+analysis --dataset dyf
+```
+
+实验时省略 `--dataset` 会运行清单中的全部数据集。可用 `--dataset dyf sc` 一次选择多个数据集。
+
+若同时运行PACS3和omicsGMF，需要指定omicsGMF包所在位置，例如，使用 [默认清单](input/data_info.json) 进行参考：
+
+````
+$library = "/mnt/c/Work/SH/PACS/97 HELP git/PACS-97-HELPs-main/omicsGMF/R_library"
+
+python main.py --config config/experiment.yaml --gmf-wsl --gmf-library "$library"
+````
+
+### 目录选择
+
+目录通过命令行或环境变量设置，工作流 YAML 不接受 `input_dir` 等目录字段。命令行参数优先于环境变量，环境变量未设置或为空时使用项目根目录下的默认目录。
+
+| 命令行参数 | 环境变量 | 默认目录 | 用途 |
+|---|---|---|---|
+| `--input-dir` | `PACS_INPUT` | `input/` | 实验读取 `data_info.json` 和原始数据 |
+| `--output-dir` | `PACS_OUTPUT` | `output/` | 实验写入结果，分析读取已有结果 |
+| `--report-dir` | `PACS_REPORT` | `report/` | 保存分析表、检验结果、图件和报告 |
+
+###算法配置选择
 
 | 命令 | 功能 |
 |---|---|
-| `python main.py --config config/experiment.yaml` | 运行算法，写入新编号的矩阵和模型结果 |
-| `python main.py --config config/analysis.yaml` | 只读现有常规与模拟结果，计算指标、检验、绘图并生成报告 |
-| `python main.py --config config/experiment+analysis.yaml` | 运行算法，随后分析本次新结果。默认不生成掩码、不混用历史模拟预测 |
+| `python main.py --config config/experiment.yaml` | 只运行算法，用新编号保存矩阵和模型结果 |
+| `python main.py --config config/analysis.yaml` | 读取指定编号的常规结果，计算指标、统计检验、绘图并生成报告。可选用匹配的模拟结果做插补评价 |
+| `python main.py --config config/experiment+analysis.yaml` | 运行算法并分析本次新结果。默认不生成模拟掩码，也不读取历史模拟预测 |
 
-也可直接使用 `--mode experiment`、`--mode analysis` 或 `--mode experiment+analysis`。显式 CLI 参数覆盖 YAML。使用 `python main.py --help` 查看参数。
+也可直接使用 `--mode experiment`、`--mode analysis` 或 `--mode experiment+analysis` 选择对应配置。显式命令行参数覆盖 YAML 中的对应设置。运行 `python main.py --help` 查看全部参数。
 
-## 自动选秩
+## 4. 查找结果和报告
 
-新实验默认 `rank: auto`。PACS3 和 omicsGMF 分别在可行的 1、2、4、8 中选秩，随后在本次全部可见数据上重新拟合。两种方法的秩可以不同。模拟插补按每次外层遮蔽后的输入重新选择。只做归一化时无需选秩。可在实验 YAML 中指定 `rank` 或用 `--rank auto` 覆盖。复现旧版固定秩实验可显式传入 `--rank 2`。分析模式沿用原快照。
+默认的 `source` 是 `validation`。每次常规实验生成一个新的 `run_id`，同一次运行的多个数据集共用该编号。
 
-- PACS3 在 Study 观测中进行随机和低丰度两次内部遮蔽，以原始 log2 尺度的平均 RMSE 最小为准。记录位于 `PACS3/pacs/fit/primary/rank_selection.csv`。
-- omicsGMF 在本轮中位数归一化后的支持矩阵上调用 `calculateCVGMF`，按两次独立初始化的随机划分取平均 MSE 最小值。记录位于 `omicsGMF/omicsGMF/rank_selection.csv`。包输出的 train、test 是名义划分量。
+- **实验结果**保存在 `output/<source>/<数据集>/<run_id>/`。查看 `config.json` 确认本次配置，查看 `results.json` 确认结果清单。自动选秩记录见各方法的 `rank_selection.csv`。
+- **分析报告**保存在 `report/paper/<source>/<run_id>/<数据集>/<方法组合>/<模拟编号或 observed>/`。未开启模拟评价时使用 `observed`。打开 `index.html` 查看报告，离线分享时复制整个目录。启用 PDF 后也可单独分发 `PACS_Analysis_Report.pdf`。
 
-平分时取较小秩。PACS3 在内部训练或全量拟合未收敛时记录 `failure`，按验证误差升序选择首个收敛模型。若均失败则报错。两种内部误差只用于各自选秩，方法比较仍以共同观测位置或外层遮蔽为准。旧运行的分析不会触发重拟合。
-
-## 完整模拟与断点续跑
-
-先用 `python main.py --mode experiment --imputation --masks-only` 生成模拟快照。已有双方法自动选秩快照时，可以直接运行 `python main.py --mode experiment --resume-simulation <模拟目录> --workers 4`。模拟目录应包含 config.json、data 和 masks。可指定多个目录，并用 `--pipelines PACS3` 或 `--pipelines omicsGMF` 分别安排计算资源。使用 WSL 时还需传入原有的 R 运行参数。
-
-每轮使用相同外层掩码。完整发布的预测经输入指纹检查后复用，待完成的轮次继续拟合。分析模式导出 imputation_ranks.csv，逐轮记录两种方法的秩。逐阶段 CV 图的点为中位数，误差线为第 25 至第 75 百分位。QC 以蛋白为单位，Study 以跨板重复材料为单位，统计时排除新插补位置。
+分开运行实验和分析时，先在 `output/validation/dyf/` 下确认运行编号，再更新 `config/analysis.yaml` 的 `run_id` 或通过 `--run-id` 指定。若实验自定义了 `--output-dir`，分析时也要指向同一目录。分析模式通过 `results.json` 查找该编号下的所有数据集，可用 `--dataset` 限定范围，无需原始输入。
 
 ## 常用操作
 
+以下命令彼此独立。示例中的编号可替换为本机已有的运行编号。
+
 ```powershell
-python main.py --dataset dyf --only figures
-python main.py --only report
+# 分析指定的常规结果，跳过配对插补评价
 python main.py --source validation --no-imputation-benchmark --run-id 20261226_143920_213338
+
+# 使用分析配置中的运行编号，只重绘 dyf 的图件
+python main.py --dataset dyf --only figures
+
+# 使用已有表格和图件重新生成报告
+python main.py --only report
+
+# 复核指定运行目录
 python main.py --verify output/validation/dyf/20261226_143920_213338
 ```
 
-只运行单个分析步骤时需已有上游表格。切换常规运行时，请指定匹配的 `--simulation-id`，或用 `--no-imputation-benchmark` 跳过配对插补评价。阶段开关使用 `--no-figures`、`--enable-figures` 等形式。单独重绘不会调用模型。
+`--only` 仅用于分析模式，可选 `metrics`、`statistics`、`figures` 或 `report`。单独运行某一步不会补跑上游步骤。缺少表格或图件时，先运行完整分析。单独重绘不会调用模型。可用 `--no-figures`、`--enable-figures` 等开关控制阶段。
 
-## 目录选择
-
-命令行目录优先于环境变量，环境变量为空时使用项目根目录下的默认目录。
-
-| CLI | 环境变量 | 默认目录 | 用途 |
-|---|---|---|---|
-| `--input-dir` | `PACS_INPUT` | `input/` | 实验按 `data_info.json` 注册数据集 |
-| `--output-dir` | `PACS_OUTPUT` | `output/` | 常规运行、模型快照及模拟预测 |
-| `--report-dir` | `PACS_REPORT` | `report/` | 分析表、统计检验、图件、HTML |
-
-分析模式根据 `<source>/<数据集>/<run_id>/results.json` 发现数据集。默认分析全部匹配项，`--dataset` 可指定子集。报告在 `report/paper/<source>/<run_id>/<数据集>/<方法组合>/<模拟编号或 observed>/index.html`，离线使用时请复制所在目录。
-
-分析和联合模式的示例配置启用 `output.report_pdf: true`。报告阶段使用本机 Chrome、Edge 或 Chromium 将同一份 HTML 打印为 `PACS_Analysis_Report.pdf`，可以单独分发。首页列出项目概览，后续按算法、阶段变化、归一化、QC、PCA、可选模拟插补和检验结果组织。关闭此选项只生成 HTML，单张图片的格式仍由 `output.formats` 控制。仅请求 PDF 图片时，整份报告另需 SVG 预览图。已有表格和预览图时可运行 `python main.py --only report` 重新排版。
-
-QC 箱线图纵轴使用 CV 比例，0.1 对应统计表的 10%。默认不显示检验标注，可在 YAML 的 `output` 下添加 `qc_significance: true` 并提供 `tests.csv`。
-
-## 运行环境
-
-Python 3.10 或以上，安装 `requirements.txt` 中的依赖。
-
-## 数据语义
-
-```
-{
-    "dyf": {
-        "metadata": "metadata.xlsx",
-        "protein": "pg_matrix.tsv",
-        "peptide": "pr_matrix.tsv",
-        "helps": "Accurate_Quantification_Report_v4_HELPsTest_filtered.xlsx",
-        "helps_sheet": "Peptide_Long",
-        "has_biogrp": true,
-        "repeat": true
-    },
-    "sc": {
-        "metadata": "metadata.xlsx",
-        "protein": "Plate1-16_QC_report.pg_matrix.tsv",
-        "peptide": "Plate1-16_QC_report.pr_matrix.tsv",
-        "helps": "helps.xlsx",
-        "helps_sheet": null,
-        "has_biogrp": false,
-        "repeat": false
-    },
-    "wj": {
-        "sample_id_hyphen_to_underscore": true,
-        "metadata": "metadata.xlsx",
-        "protein": "Result_P053_214_P143_130_report.pg_matrix.tsv",
-        "peptide": "Result_P053_214_P143_130_report.pr_matrix.tsv",
-        "helps": "Accurate_Quantification_Report_v4_望京.xlsx",
-        "helps_sheet": "Peptide_Long",
-        "has_biogrp": true,
-        "repeat": false
-    }
-}
-```
-
+当前分析配置默认关闭配对插补评价。需要评价时，同时传入 `--imputation-benchmark` 和 `--simulation-id <模拟编号>`。切换常规运行后应重新确认模拟结果与本次输入和参数匹配，或用 `--no-imputation-benchmark` 跳过评价。
