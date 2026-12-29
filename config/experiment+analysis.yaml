@@ -8,6 +8,7 @@ feature_covariates:
   omicsGMF: true
 
 workflow:
+  imputation: true
   metrics: true
   statistics: true
   figures: true

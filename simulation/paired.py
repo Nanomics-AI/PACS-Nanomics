@@ -17,18 +17,22 @@ from .sim_imputation import read_mask
 
 def fit_reference(root, case):
     """单轮完成后发布 R 输出，失败目录留作诊断。"""
-    y, meta, _, _, cfg = inputs(root)
+    y, meta, _, features, cfg = inputs(root)
     masked = y.mask(read_mask(root / "masks", case, y, meta).ne(0))
     folder = root / case / "omicsGMF"
     dest = folder / "omicsGMF"
     digest = fingerprint(masked)
+    options = cfg["options"]
+    use_features = options.get("feature_covariates", {}).get("omicsGMF", False)
     if dest.exists():
+        if (dest / "feature_covariates.csv").exists() != use_features:
+            raise ValueError(f"{case} 的 omicsGMF 协变量设置与快照不一致")
         if (dest / "input.sha256").read_text() != digest:
             raise ValueError(f"{case} 遮蔽输入已变化")
         return
     work = folder / f"pending_{uuid4().hex}"
-    options = cfg["options"]
-    adapter.run(normalize(masked, "center-median"), meta, work, options["seed"], options["rank"], True)
+    adapter.run(normalize(masked, "center-median"), meta, work, options["seed"], options["rank"], True,
+                features=features if use_features else None)
     (work / "input.sha256").write_text(digest)
     work.rename(dest)
 
